@@ -94,6 +94,76 @@ The logo comes in four layouts, each in up to four versions, as PNG and SVG. The
 | [`ase/icons/apple-icon.png`](ase/icons/apple-icon.png) | 180 px | iOS home screen, on Harbor Night |
 | [`ase/icons/og-image.png`](ase/icons/og-image.png) | 1200 × 630 px | Link previews |
 
+## Dev Container Features
+
+The mark is four squares, tools installed side by side, drawn as a line in the tide gradient like every product mark. Use **color** on light and dark backgrounds, and **white** or **black** where only one colour prints.
+
+<table>
+    <tr>
+        <th></th>
+        <th>PNG</th>
+        <th>SVG</th>
+    </tr>
+    <tr>
+        <th>color</th>
+        <td><a href="devcontainer-features/logo/mark/color.png"><img src="devcontainer-features/logo/mark/color.png" width="90"></a></td>
+        <td><a href="devcontainer-features/logo/mark/color.svg"><img src="devcontainer-features/logo/mark/color.svg" width="90"></a></td>
+    </tr>
+    <tr>
+        <th>white</th>
+        <td><a href="devcontainer-features/logo/mark/white.png"><img src="devcontainer-features/logo/mark/white.png" width="90"></a></td>
+        <td><a href="devcontainer-features/logo/mark/white.svg"><img src="devcontainer-features/logo/mark/white.svg" width="90"></a></td>
+    </tr>
+    <tr>
+        <th>black</th>
+        <td><a href="devcontainer-features/logo/mark/black.png"><img src="devcontainer-features/logo/mark/black.png" width="90"></a></td>
+        <td><a href="devcontainer-features/logo/mark/black.svg"><img src="devcontainer-features/logo/mark/black.svg" width="90"></a></td>
+    </tr>
+</table>
+
+### Icons
+
+| File | Size | Use |
+| --- | --- | --- |
+| [`devcontainer-features/icons/favicon.ico`](devcontainer-features/icons/favicon.ico) | 16 + 32 px | Browser tab |
+| [`devcontainer-features/icons/icon-192.png`](devcontainer-features/icons/icon-192.png), [`icon-512.png`](devcontainer-features/icons/icon-512.png) | 192, 512 px | Web app manifest |
+| [`devcontainer-features/icons/apple-icon.png`](devcontainer-features/icons/apple-icon.png) | 180 px | iOS home screen, on Harbor Night |
+
+## taperec
+
+The mark is a cassette, tutorials recorded on tape, drawn as a line in the tide gradient like every product mark. Use **color** on light and dark backgrounds, and **white** or **black** where only one colour prints.
+
+<table>
+    <tr>
+        <th></th>
+        <th>PNG</th>
+        <th>SVG</th>
+    </tr>
+    <tr>
+        <th>color</th>
+        <td><a href="taperec/logo/mark/color.png"><img src="taperec/logo/mark/color.png" width="90"></a></td>
+        <td><a href="taperec/logo/mark/color.svg"><img src="taperec/logo/mark/color.svg" width="90"></a></td>
+    </tr>
+    <tr>
+        <th>white</th>
+        <td><a href="taperec/logo/mark/white.png"><img src="taperec/logo/mark/white.png" width="90"></a></td>
+        <td><a href="taperec/logo/mark/white.svg"><img src="taperec/logo/mark/white.svg" width="90"></a></td>
+    </tr>
+    <tr>
+        <th>black</th>
+        <td><a href="taperec/logo/mark/black.png"><img src="taperec/logo/mark/black.png" width="90"></a></td>
+        <td><a href="taperec/logo/mark/black.svg"><img src="taperec/logo/mark/black.svg" width="90"></a></td>
+    </tr>
+</table>
+
+### Icons
+
+| File | Size | Use |
+| --- | --- | --- |
+| [`taperec/icons/favicon.ico`](taperec/icons/favicon.ico) | 16 + 32 px | Browser tab |
+| [`taperec/icons/icon-192.png`](taperec/icons/icon-192.png), [`icon-512.png`](taperec/icons/icon-512.png) | 192, 512 px | Web app manifest |
+| [`taperec/icons/apple-icon.png`](taperec/icons/apple-icon.png) | 180 px | iOS home screen, on Harbor Night |
+
 ## Colours
 
 The teal, cyan and blue are sampled from the logo. [`colors/tokens.css`](colors/tokens.css) and [`colors/tokens.json`](colors/tokens.json) hold them for code.
