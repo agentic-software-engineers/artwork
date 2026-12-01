@@ -34,6 +34,7 @@
         "deps",
         "devcontainer-features",
         "docs",
+        "o3s",
         "repo",
         "scripts",
         "taperec"
