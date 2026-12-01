@@ -1,12 +1,16 @@
 <p align="center">
-  <img src="logo/full/color.svg" alt="Agentic Software Engineers logo" width="200">
+  <img src="ase/logo/full/color.svg" alt="Agentic Software Engineers logo" width="200">
 </p>
 
 <h1 align="center">Artwork</h1>
 
-<p align="center">The logos, icons and colours of Agentic Software Engineers.</p>
+<p align="center">The logos, icons and colours of Agentic Software Engineers and its products.</p>
 
-## Logos
+Each item has its own folder with the same layout: `logo/` for its marks and lockups, `icons/` for browsers and apps. The colours in `colors/` are shared by all of them.
+
+## Agentic Software Engineers
+
+### Logos
 
 The logo comes in four layouts, each in up to four versions, as PNG and SVG. The **horizontal** and **stacked** layouts set the name beside or below the ship, the **icon** is the ship alone, and the **full** logo carries the name on the hull. Use **color** on light backgrounds, **color, white text** on dark ones, and **white** or **black** where only one colour prints.
 
@@ -29,66 +33,66 @@ The logo comes in four layouts, each in up to four versions, as PNG and SVG. The
     </tr>
     <tr>
         <th>color</th>
-        <td><a href="logo/lockup/horizontal/color.png"><img src="logo/lockup/horizontal/color.png" width="220"></a></td>
-        <td><a href="logo/lockup/stacked/color.png"><img src="logo/lockup/stacked/color.png" width="140"></a></td>
-        <td><a href="logo/mark/color.png"><img src="logo/mark/color.png" width="90"></a></td>
-        <td><a href="logo/full/color.png"><img src="logo/full/color.png" width="90"></a></td>
-        <td><a href="logo/lockup/horizontal/color.svg"><img src="logo/lockup/horizontal/color.svg" width="220"></a></td>
-        <td><a href="logo/lockup/stacked/color.svg"><img src="logo/lockup/stacked/color.svg" width="140"></a></td>
-        <td><a href="logo/mark/color.svg"><img src="logo/mark/color.svg" width="90"></a></td>
-        <td><a href="logo/full/color.svg"><img src="logo/full/color.svg" width="90"></a></td>
+        <td><a href="ase/logo/lockup/horizontal/color.png"><img src="ase/logo/lockup/horizontal/color.png" width="220"></a></td>
+        <td><a href="ase/logo/lockup/stacked/color.png"><img src="ase/logo/lockup/stacked/color.png" width="140"></a></td>
+        <td><a href="ase/logo/mark/color.png"><img src="ase/logo/mark/color.png" width="90"></a></td>
+        <td><a href="ase/logo/full/color.png"><img src="ase/logo/full/color.png" width="90"></a></td>
+        <td><a href="ase/logo/lockup/horizontal/color.svg"><img src="ase/logo/lockup/horizontal/color.svg" width="220"></a></td>
+        <td><a href="ase/logo/lockup/stacked/color.svg"><img src="ase/logo/lockup/stacked/color.svg" width="140"></a></td>
+        <td><a href="ase/logo/mark/color.svg"><img src="ase/logo/mark/color.svg" width="90"></a></td>
+        <td><a href="ase/logo/full/color.svg"><img src="ase/logo/full/color.svg" width="90"></a></td>
     </tr>
     <tr>
         <th>color, white text</th>
-        <td><a href="logo/lockup/horizontal/color-white-text.png"><img src="logo/lockup/horizontal/color-white-text.png" width="220"></a></td>
-        <td><a href="logo/lockup/stacked/color-white-text.png"><img src="logo/lockup/stacked/color-white-text.png" width="140"></a></td>
+        <td><a href="ase/logo/lockup/horizontal/color-white-text.png"><img src="ase/logo/lockup/horizontal/color-white-text.png" width="220"></a></td>
+        <td><a href="ase/logo/lockup/stacked/color-white-text.png"><img src="ase/logo/lockup/stacked/color-white-text.png" width="140"></a></td>
         <td></td>
         <td></td>
-        <td><a href="logo/lockup/horizontal/color-white-text.svg"><img src="logo/lockup/horizontal/color-white-text.svg" width="220"></a></td>
-        <td><a href="logo/lockup/stacked/color-white-text.svg"><img src="logo/lockup/stacked/color-white-text.svg" width="140"></a></td>
+        <td><a href="ase/logo/lockup/horizontal/color-white-text.svg"><img src="ase/logo/lockup/horizontal/color-white-text.svg" width="220"></a></td>
+        <td><a href="ase/logo/lockup/stacked/color-white-text.svg"><img src="ase/logo/lockup/stacked/color-white-text.svg" width="140"></a></td>
         <td></td>
         <td></td>
     </tr>
     <tr>
         <th>white</th>
-        <td><a href="logo/lockup/horizontal/white.png"><img src="logo/lockup/horizontal/white.png" width="220"></a></td>
-        <td><a href="logo/lockup/stacked/white.png"><img src="logo/lockup/stacked/white.png" width="140"></a></td>
-        <td><a href="logo/mark/white.png"><img src="logo/mark/white.png" width="90"></a></td>
-        <td><a href="logo/full/white.png"><img src="logo/full/white.png" width="90"></a></td>
-        <td><a href="logo/lockup/horizontal/white.svg"><img src="logo/lockup/horizontal/white.svg" width="220"></a></td>
-        <td><a href="logo/lockup/stacked/white.svg"><img src="logo/lockup/stacked/white.svg" width="140"></a></td>
-        <td><a href="logo/mark/white.svg"><img src="logo/mark/white.svg" width="90"></a></td>
-        <td><a href="logo/full/white.svg"><img src="logo/full/white.svg" width="90"></a></td>
+        <td><a href="ase/logo/lockup/horizontal/white.png"><img src="ase/logo/lockup/horizontal/white.png" width="220"></a></td>
+        <td><a href="ase/logo/lockup/stacked/white.png"><img src="ase/logo/lockup/stacked/white.png" width="140"></a></td>
+        <td><a href="ase/logo/mark/white.png"><img src="ase/logo/mark/white.png" width="90"></a></td>
+        <td><a href="ase/logo/full/white.png"><img src="ase/logo/full/white.png" width="90"></a></td>
+        <td><a href="ase/logo/lockup/horizontal/white.svg"><img src="ase/logo/lockup/horizontal/white.svg" width="220"></a></td>
+        <td><a href="ase/logo/lockup/stacked/white.svg"><img src="ase/logo/lockup/stacked/white.svg" width="140"></a></td>
+        <td><a href="ase/logo/mark/white.svg"><img src="ase/logo/mark/white.svg" width="90"></a></td>
+        <td><a href="ase/logo/full/white.svg"><img src="ase/logo/full/white.svg" width="90"></a></td>
     </tr>
     <tr>
         <th>black</th>
-        <td><a href="logo/lockup/horizontal/black.png"><img src="logo/lockup/horizontal/black.png" width="220"></a></td>
-        <td><a href="logo/lockup/stacked/black.png"><img src="logo/lockup/stacked/black.png" width="140"></a></td>
-        <td><a href="logo/mark/black.png"><img src="logo/mark/black.png" width="90"></a></td>
-        <td><a href="logo/full/black.png"><img src="logo/full/black.png" width="90"></a></td>
-        <td><a href="logo/lockup/horizontal/black.svg"><img src="logo/lockup/horizontal/black.svg" width="220"></a></td>
-        <td><a href="logo/lockup/stacked/black.svg"><img src="logo/lockup/stacked/black.svg" width="140"></a></td>
-        <td><a href="logo/mark/black.svg"><img src="logo/mark/black.svg" width="90"></a></td>
-        <td><a href="logo/full/black.svg"><img src="logo/full/black.svg" width="90"></a></td>
+        <td><a href="ase/logo/lockup/horizontal/black.png"><img src="ase/logo/lockup/horizontal/black.png" width="220"></a></td>
+        <td><a href="ase/logo/lockup/stacked/black.png"><img src="ase/logo/lockup/stacked/black.png" width="140"></a></td>
+        <td><a href="ase/logo/mark/black.png"><img src="ase/logo/mark/black.png" width="90"></a></td>
+        <td><a href="ase/logo/full/black.png"><img src="ase/logo/full/black.png" width="90"></a></td>
+        <td><a href="ase/logo/lockup/horizontal/black.svg"><img src="ase/logo/lockup/horizontal/black.svg" width="220"></a></td>
+        <td><a href="ase/logo/lockup/stacked/black.svg"><img src="ase/logo/lockup/stacked/black.svg" width="140"></a></td>
+        <td><a href="ase/logo/mark/black.svg"><img src="ase/logo/mark/black.svg" width="90"></a></td>
+        <td><a href="ase/logo/full/black.svg"><img src="ase/logo/full/black.svg" width="90"></a></td>
     </tr>
 </table>
 
-## Parts
+### Parts
 
 | | Color | White | Black |
 | --- | :---: | :---: | :---: |
-| Ship | <img src="logo/parts/ship/color.svg" width="120"> | <img src="logo/parts/ship/white.svg" width="120"> | <img src="logo/parts/ship/black.svg" width="120"> |
-| Wave | <img src="logo/parts/wave/color.svg" width="120"> | <img src="logo/parts/wave/white.svg" width="120"> | <img src="logo/parts/wave/black.svg" width="120"> |
-| Hull | <img src="logo/parts/hull/color.svg" width="120"> | <img src="logo/parts/hull/white.svg" width="120"> | <img src="logo/parts/hull/black.svg" width="120"> |
+| Ship | <img src="ase/logo/parts/ship/color.svg" width="120"> | <img src="ase/logo/parts/ship/white.svg" width="120"> | <img src="ase/logo/parts/ship/black.svg" width="120"> |
+| Wave | <img src="ase/logo/parts/wave/color.svg" width="120"> | <img src="ase/logo/parts/wave/white.svg" width="120"> | <img src="ase/logo/parts/wave/black.svg" width="120"> |
+| Hull | <img src="ase/logo/parts/hull/color.svg" width="120"> | <img src="ase/logo/parts/hull/white.svg" width="120"> | <img src="ase/logo/parts/hull/black.svg" width="120"> |
 
-## Icons
+### Icons
 
 | File | Size | Use |
 | --- | --- | --- |
-| [`icons/favicon.ico`](icons/favicon.ico) | 16 + 32 px | Browser tab |
-| [`icons/icon-192.png`](icons/icon-192.png), [`icon-512.png`](icons/icon-512.png) | 192, 512 px | Web app manifest |
-| [`icons/apple-icon.png`](icons/apple-icon.png) | 180 px | iOS home screen, on Harbor Night |
-| [`icons/og-image.png`](icons/og-image.png) | 1200 × 630 px | Link previews |
+| [`ase/icons/favicon.ico`](ase/icons/favicon.ico) | 16 + 32 px | Browser tab |
+| [`ase/icons/icon-192.png`](ase/icons/icon-192.png), [`icon-512.png`](ase/icons/icon-512.png) | 192, 512 px | Web app manifest |
+| [`ase/icons/apple-icon.png`](ase/icons/apple-icon.png) | 180 px | iOS home screen, on Harbor Night |
+| [`ase/icons/og-image.png`](ase/icons/og-image.png) | 1200 × 630 px | Link previews |
 
 ## Colours
 
