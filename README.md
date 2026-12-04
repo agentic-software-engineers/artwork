@@ -129,6 +129,41 @@ The mark is four squares, tools installed side by side, drawn as a line in the t
 | [`devcontainer-features/icons/icon-192.png`](devcontainer-features/icons/icon-192.png), [`icon-512.png`](devcontainer-features/icons/icon-512.png) | 192, 512 px | Web app manifest |
 | [`devcontainer-features/icons/apple-icon.png`](devcontainer-features/icons/apple-icon.png) | 180 px | iOS home screen, on Harbor Night |
 
+## Mosaic
+
+The mark is a square broken into tiles, one application set from its features, drawn as a line in the tide gradient like every product mark. Use **color** on light and dark backgrounds, and **white** or **black** where only one colour prints.
+
+<table>
+    <tr>
+        <th></th>
+        <th>PNG</th>
+        <th>SVG</th>
+    </tr>
+    <tr>
+        <th>color</th>
+        <td><a href="mosaic/logo/mark/color.png"><img src="mosaic/logo/mark/color.png" width="90"></a></td>
+        <td><a href="mosaic/logo/mark/color.svg"><img src="mosaic/logo/mark/color.svg" width="90"></a></td>
+    </tr>
+    <tr>
+        <th>white</th>
+        <td><a href="mosaic/logo/mark/white.png"><img src="mosaic/logo/mark/white.png" width="90"></a></td>
+        <td><a href="mosaic/logo/mark/white.svg"><img src="mosaic/logo/mark/white.svg" width="90"></a></td>
+    </tr>
+    <tr>
+        <th>black</th>
+        <td><a href="mosaic/logo/mark/black.png"><img src="mosaic/logo/mark/black.png" width="90"></a></td>
+        <td><a href="mosaic/logo/mark/black.svg"><img src="mosaic/logo/mark/black.svg" width="90"></a></td>
+    </tr>
+</table>
+
+### Icons
+
+| File | Size | Use |
+| --- | --- | --- |
+| [`mosaic/icons/favicon.ico`](mosaic/icons/favicon.ico) | 16 + 32 px | Browser tab |
+| [`mosaic/icons/icon-192.png`](mosaic/icons/icon-192.png), [`icon-512.png`](mosaic/icons/icon-512.png) | 192, 512 px | Web app manifest |
+| [`mosaic/icons/apple-icon.png`](mosaic/icons/apple-icon.png) | 180 px | iOS home screen, on Harbor Night |
+
 ## o3s
 
 The mark is a cube, one ready dev container, drawn as a line in a gradient from teal to blue. Use **color** on light and dark backgrounds, and **white** or **black** where only one colour prints.
