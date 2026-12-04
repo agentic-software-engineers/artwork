@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.3](https://github.com/agentic-software-engineers/artwork/compare/v0.1.2...v0.1.3) (2026-12-04)
+
+
+### Features
+
+* **repo:** add the product marks ([#30](https://github.com/agentic-software-engineers/artwork/issues/30)) ([197b1a0](https://github.com/agentic-software-engineers/artwork/commit/197b1a03c71a88dc7ab5223e8337ab684882e3ed))
+
 ## [0.1.2](https://github.com/agentic-software-engineers/artwork/compare/v0.1.1...v0.1.2) (2026-11-21)
 
 
