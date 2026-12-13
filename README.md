@@ -12,7 +12,7 @@
 <h1 align="center">Artwork</h1>
 
 <p align="center">
-  <b>Draw once. Use everywhere. Stay consistent.</b>
+  <b>Draw the mark. Push the code. Get the brand.</b>
 </p>
 
 ## Agentic Software Engineers
