@@ -249,6 +249,33 @@ The badge marks a project built by agents and harnessed by ASE. It spans the ful
 | [`mosaic/icons/icon-192.png`](mosaic/icons/icon-192.png), [`icon-512.png`](mosaic/icons/icon-512.png) | 192, 512 px | Web app manifest |
 | [`mosaic/icons/apple-icon.png`](mosaic/icons/apple-icon.png) | 180 px | iOS home screen, on Harbor Night |
 
+## mosaic-laravel-php-kits
+
+### Logos
+
+<table>
+    <tr>
+        <th></th>
+        <th>PNG</th>
+        <th>SVG</th>
+    </tr>
+    <tr>
+        <th>color</th>
+        <td><a href="mosaic-laravel-php-kits/logo/mark/color.png"><img src="mosaic-laravel-php-kits/logo/mark/color.png" width="90"></a></td>
+        <td><a href="mosaic-laravel-php-kits/logo/mark/color.svg"><img src="mosaic-laravel-php-kits/logo/mark/color.svg" width="90"></a></td>
+    </tr>
+    <tr>
+        <th>white</th>
+        <td><a href="mosaic-laravel-php-kits/logo/mark/white.png"><img src="mosaic-laravel-php-kits/logo/mark/white.png" width="90"></a></td>
+        <td><a href="mosaic-laravel-php-kits/logo/mark/white.svg"><img src="mosaic-laravel-php-kits/logo/mark/white.svg" width="90"></a></td>
+    </tr>
+    <tr>
+        <th>black</th>
+        <td><a href="mosaic-laravel-php-kits/logo/mark/black.png"><img src="mosaic-laravel-php-kits/logo/mark/black.png" width="90"></a></td>
+        <td><a href="mosaic-laravel-php-kits/logo/mark/black.svg"><img src="mosaic-laravel-php-kits/logo/mark/black.svg" width="90"></a></td>
+    </tr>
+</table>
+
 ## o3s
 
 ### Logos
