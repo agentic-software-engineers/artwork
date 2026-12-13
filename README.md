@@ -77,14 +77,6 @@ The logos, icons and colours of Agentic Software Engineers and its products. Eac
     </tr>
 </table>
 
-### Parts
-
-| | Color | White | Black |
-| --- | :---: | :---: | :---: |
-| Ship | <img src="ase/logo/parts/ship/color.svg" width="120"> | <img src="ase/logo/parts/ship/white.svg" width="120"> | <img src="ase/logo/parts/ship/black.svg" width="120"> |
-| Wave | <img src="ase/logo/parts/wave/color.svg" width="120"> | <img src="ase/logo/parts/wave/white.svg" width="120"> | <img src="ase/logo/parts/wave/black.svg" width="120"> |
-| Hull | <img src="ase/logo/parts/hull/color.svg" width="120"> | <img src="ase/logo/parts/hull/white.svg" width="120"> | <img src="ase/logo/parts/hull/black.svg" width="120"> |
-
 ### Icons
 
 | File | Size | Use |
@@ -95,6 +87,8 @@ The logos, icons and colours of Agentic Software Engineers and its products. Eac
 | [`ase/icons/og-image.png`](ase/icons/og-image.png) | 1200 × 630 px | Link previews |
 
 ## Dev Container Features
+
+### Logos
 
 <table>
     <tr>
@@ -129,6 +123,8 @@ The logos, icons and colours of Agentic Software Engineers and its products. Eac
 
 ## Mosaic
 
+### Logos
+
 <table>
     <tr>
         <th></th>
@@ -162,6 +158,8 @@ The logos, icons and colours of Agentic Software Engineers and its products. Eac
 
 ## o3s
 
+### Logos
+
 <table>
     <tr>
         <th></th>
@@ -194,6 +192,8 @@ The logos, icons and colours of Agentic Software Engineers and its products. Eac
 | [`o3s/icons/apple-icon.png`](o3s/icons/apple-icon.png) | 180 px | iOS home screen, on Harbor Night |
 
 ## taperec
+
+### Logos
 
 <table>
     <tr>
