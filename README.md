@@ -8,8 +8,6 @@
   <b>Draw once. Use everywhere. Stay consistent.</b>
 </p>
 
-The logos, icons and colours of Agentic Software Engineers and its products. Each item keeps its marks in `logo/` and its icons in `icons/`. Use **color** on light and dark backgrounds, and **white** or **black** where only one colour prints.
-
 ## Agentic Software Engineers
 
 ### Logos
