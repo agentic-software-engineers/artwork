@@ -29,16 +29,20 @@
       2,
       "always",
       [
+        "artwork",
         "ase",
         "colors",
         "deps",
         "devcontainer-features",
         "docs",
+        "elements",
+        "github",
         "mosaic",
         "o3s",
         "repo",
         "scripts",
-        "taperec"
+        "taperec",
+        "website"
       ]
     ],
     "subject-min-length": [
