@@ -1,5 +1,12 @@
 <p align="center">
-  <img src="ase/logo/mark/color.svg" alt="Agentic Software Engineers logo" width="170">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/agentic-software-engineers/artwork/main/ase/badge/dark.png">
+    <img src="https://raw.githubusercontent.com/agentic-software-engineers/artwork/main/ase/badge/light.png" alt="Built by agents, harnessed by Agentic Software Engineers" width="100%">
+  </picture>
+</p>
+
+<p align="center">
+  <img src="artwork/logo/mark/color.svg" alt="Artwork logo" width="170">
 </p>
 
 <h1 align="center">Artwork</h1>
