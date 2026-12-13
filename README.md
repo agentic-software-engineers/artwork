@@ -5,7 +5,7 @@
 <h1 align="center">Artwork</h1>
 
 <p align="center">
-  <b>One ship. One tide. Every product.</b>
+  <b>Draw once. Use everywhere. Stay consistent.</b>
 </p>
 
 The logos, icons and colours of Agentic Software Engineers and its products. Each item keeps its marks in `logo/` and its icons in `icons/`. Use **color** on light backgrounds, **color, white text** on dark ones, and **white** or **black** where only one colour prints.
