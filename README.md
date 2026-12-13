@@ -48,22 +48,23 @@ The logos, icons and colours of Agentic Software Engineers and its products. Eac
 
 ### Badge
 
-The badge marks a project built by agents and harnessed by ASE. The banner spans the full width at the top of the project's README. The slogan follows it as centred text, so it wraps with the page and takes the page's colours. The banner looks the same on light and dark pages. The card fits beside other content and comes in a light and a dark version.
+The badge marks a project built by agents and harnessed by ASE. It spans the full width at the top of the project's README, in the light or the dark version to match the page.
 
 <table>
     <tr>
         <th></th>
-        <th>Light</th>
-        <th>Dark</th>
+        <th>PNG</th>
+        <th>SVG</th>
     </tr>
     <tr>
-        <td>Banner</td>
-        <td colspan="2"><a href="ase/badge/banner.svg"><img src="ase/badge/banner.svg" width="360"></a></td>
+        <th>light</th>
+        <td><a href="ase/badge/light.png"><img src="ase/badge/light.png" width="300"></a></td>
+        <td><a href="ase/badge/light.svg"><img src="ase/badge/light.svg" width="300"></a></td>
     </tr>
     <tr>
-        <td>Card</td>
-        <td><a href="ase/badge/light.svg"><img src="ase/badge/light.svg" width="200"></a></td>
-        <td><a href="ase/badge/dark.svg"><img src="ase/badge/dark.svg" width="200"></a></td>
+        <th>dark</th>
+        <td><a href="ase/badge/dark.png"><img src="ase/badge/dark.png" width="300"></a></td>
+        <td><a href="ase/badge/dark.svg"><img src="ase/badge/dark.svg" width="300"></a></td>
     </tr>
 </table>
 
