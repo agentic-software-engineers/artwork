@@ -66,6 +66,41 @@ The badge marks a project built by agents and harnessed by ASE. It spans the ful
     </tr>
 </table>
 
+## artwork
+
+### Logos
+
+<table>
+    <tr>
+        <th></th>
+        <th>PNG</th>
+        <th>SVG</th>
+    </tr>
+    <tr>
+        <th>color</th>
+        <td><a href="artwork/logo/mark/color.png"><img src="artwork/logo/mark/color.png" width="90"></a></td>
+        <td><a href="artwork/logo/mark/color.svg"><img src="artwork/logo/mark/color.svg" width="90"></a></td>
+    </tr>
+    <tr>
+        <th>white</th>
+        <td><a href="artwork/logo/mark/white.png"><img src="artwork/logo/mark/white.png" width="90"></a></td>
+        <td><a href="artwork/logo/mark/white.svg"><img src="artwork/logo/mark/white.svg" width="90"></a></td>
+    </tr>
+    <tr>
+        <th>black</th>
+        <td><a href="artwork/logo/mark/black.png"><img src="artwork/logo/mark/black.png" width="90"></a></td>
+        <td><a href="artwork/logo/mark/black.svg"><img src="artwork/logo/mark/black.svg" width="90"></a></td>
+    </tr>
+</table>
+
+### Icons
+
+| File | Size | Use |
+| --- | --- | --- |
+| [`artwork/icons/favicon.ico`](artwork/icons/favicon.ico) | 16 + 32 px | Browser tab |
+| [`artwork/icons/icon-192.png`](artwork/icons/icon-192.png), [`icon-512.png`](artwork/icons/icon-512.png) | 192, 512 px | Web app manifest |
+| [`artwork/icons/apple-icon.png`](artwork/icons/apple-icon.png) | 180 px | iOS home screen, on Harbor Night |
+
 ## Dev Container Features
 
 ### Logos
@@ -100,6 +135,76 @@ The badge marks a project built by agents and harnessed by ASE. It spans the ful
 | [`devcontainer-features/icons/favicon.ico`](devcontainer-features/icons/favicon.ico) | 16 + 32 px | Browser tab |
 | [`devcontainer-features/icons/icon-192.png`](devcontainer-features/icons/icon-192.png), [`icon-512.png`](devcontainer-features/icons/icon-512.png) | 192, 512 px | Web app manifest |
 | [`devcontainer-features/icons/apple-icon.png`](devcontainer-features/icons/apple-icon.png) | 180 px | iOS home screen, on Harbor Night |
+
+## elements
+
+### Logos
+
+<table>
+    <tr>
+        <th></th>
+        <th>PNG</th>
+        <th>SVG</th>
+    </tr>
+    <tr>
+        <th>color</th>
+        <td><a href="elements/logo/mark/color.png"><img src="elements/logo/mark/color.png" width="90"></a></td>
+        <td><a href="elements/logo/mark/color.svg"><img src="elements/logo/mark/color.svg" width="90"></a></td>
+    </tr>
+    <tr>
+        <th>white</th>
+        <td><a href="elements/logo/mark/white.png"><img src="elements/logo/mark/white.png" width="90"></a></td>
+        <td><a href="elements/logo/mark/white.svg"><img src="elements/logo/mark/white.svg" width="90"></a></td>
+    </tr>
+    <tr>
+        <th>black</th>
+        <td><a href="elements/logo/mark/black.png"><img src="elements/logo/mark/black.png" width="90"></a></td>
+        <td><a href="elements/logo/mark/black.svg"><img src="elements/logo/mark/black.svg" width="90"></a></td>
+    </tr>
+</table>
+
+### Icons
+
+| File | Size | Use |
+| --- | --- | --- |
+| [`elements/icons/favicon.ico`](elements/icons/favicon.ico) | 16 + 32 px | Browser tab |
+| [`elements/icons/icon-192.png`](elements/icons/icon-192.png), [`icon-512.png`](elements/icons/icon-512.png) | 192, 512 px | Web app manifest |
+| [`elements/icons/apple-icon.png`](elements/icons/apple-icon.png) | 180 px | iOS home screen, on Harbor Night |
+
+## .github
+
+### Logos
+
+<table>
+    <tr>
+        <th></th>
+        <th>PNG</th>
+        <th>SVG</th>
+    </tr>
+    <tr>
+        <th>color</th>
+        <td><a href="github/logo/mark/color.png"><img src="github/logo/mark/color.png" width="90"></a></td>
+        <td><a href="github/logo/mark/color.svg"><img src="github/logo/mark/color.svg" width="90"></a></td>
+    </tr>
+    <tr>
+        <th>white</th>
+        <td><a href="github/logo/mark/white.png"><img src="github/logo/mark/white.png" width="90"></a></td>
+        <td><a href="github/logo/mark/white.svg"><img src="github/logo/mark/white.svg" width="90"></a></td>
+    </tr>
+    <tr>
+        <th>black</th>
+        <td><a href="github/logo/mark/black.png"><img src="github/logo/mark/black.png" width="90"></a></td>
+        <td><a href="github/logo/mark/black.svg"><img src="github/logo/mark/black.svg" width="90"></a></td>
+    </tr>
+</table>
+
+### Icons
+
+| File | Size | Use |
+| --- | --- | --- |
+| [`github/icons/favicon.ico`](github/icons/favicon.ico) | 16 + 32 px | Browser tab |
+| [`github/icons/icon-192.png`](github/icons/icon-192.png), [`icon-512.png`](github/icons/icon-512.png) | 192, 512 px | Web app manifest |
+| [`github/icons/apple-icon.png`](github/icons/apple-icon.png) | 180 px | iOS home screen, on Harbor Night |
 
 ## Mosaic
 
@@ -205,6 +310,41 @@ The badge marks a project built by agents and harnessed by ASE. It spans the ful
 | [`taperec/icons/favicon.ico`](taperec/icons/favicon.ico) | 16 + 32 px | Browser tab |
 | [`taperec/icons/icon-192.png`](taperec/icons/icon-192.png), [`icon-512.png`](taperec/icons/icon-512.png) | 192, 512 px | Web app manifest |
 | [`taperec/icons/apple-icon.png`](taperec/icons/apple-icon.png) | 180 px | iOS home screen, on Harbor Night |
+
+## website
+
+### Logos
+
+<table>
+    <tr>
+        <th></th>
+        <th>PNG</th>
+        <th>SVG</th>
+    </tr>
+    <tr>
+        <th>color</th>
+        <td><a href="website/logo/mark/color.png"><img src="website/logo/mark/color.png" width="90"></a></td>
+        <td><a href="website/logo/mark/color.svg"><img src="website/logo/mark/color.svg" width="90"></a></td>
+    </tr>
+    <tr>
+        <th>white</th>
+        <td><a href="website/logo/mark/white.png"><img src="website/logo/mark/white.png" width="90"></a></td>
+        <td><a href="website/logo/mark/white.svg"><img src="website/logo/mark/white.svg" width="90"></a></td>
+    </tr>
+    <tr>
+        <th>black</th>
+        <td><a href="website/logo/mark/black.png"><img src="website/logo/mark/black.png" width="90"></a></td>
+        <td><a href="website/logo/mark/black.svg"><img src="website/logo/mark/black.svg" width="90"></a></td>
+    </tr>
+</table>
+
+### Icons
+
+| File | Size | Use |
+| --- | --- | --- |
+| [`website/icons/favicon.ico`](website/icons/favicon.ico) | 16 + 32 px | Browser tab |
+| [`website/icons/icon-192.png`](website/icons/icon-192.png), [`icon-512.png`](website/icons/icon-512.png) | 192, 512 px | Web app manifest |
+| [`website/icons/apple-icon.png`](website/icons/apple-icon.png) | 180 px | iOS home screen, on Harbor Night |
 
 ## Colours
 
