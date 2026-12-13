@@ -86,6 +86,28 @@ The logos, icons and colours of Agentic Software Engineers and its products. Eac
 | [`ase/icons/apple-icon.png`](ase/icons/apple-icon.png) | 180 px | iOS home screen, on Harbor Night |
 | [`ase/icons/og-image.png`](ase/icons/og-image.png) | 1200 × 630 px | Link previews |
 
+### Badge
+
+The badge marks a project built by agents and harnessed by ASE. The banner spans the full width at the top of the project's README, the card fits beside other content. Each comes in a light and a dark version to match the page.
+
+<table>
+    <tr>
+        <th></th>
+        <th>Light</th>
+        <th>Dark</th>
+    </tr>
+    <tr>
+        <td>Banner</td>
+        <td><a href="ase/badge/banner-light.svg"><img src="ase/badge/banner-light.svg" width="360"></a></td>
+        <td><a href="ase/badge/banner-dark.svg"><img src="ase/badge/banner-dark.svg" width="360"></a></td>
+    </tr>
+    <tr>
+        <td>Card</td>
+        <td><a href="ase/badge/light.svg"><img src="ase/badge/light.svg" width="200"></a></td>
+        <td><a href="ase/badge/dark.svg"><img src="ase/badge/dark.svg" width="200"></a></td>
+    </tr>
+</table>
+
 ## Dev Container Features
 
 ### Logos
