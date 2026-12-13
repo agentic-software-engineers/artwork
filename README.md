@@ -49,7 +49,7 @@
 | [`ase/icons/favicon.ico`](ase/icons/favicon.ico) | 16 + 32 px | Browser tab |
 | [`ase/icons/icon-192.png`](ase/icons/icon-192.png), [`icon-512.png`](ase/icons/icon-512.png) | 192, 512 px | Web app manifest |
 | [`ase/icons/apple-icon.png`](ase/icons/apple-icon.png) | 180 px | iOS home screen, on Harbor Night |
-| [`ase/icons/avatar.png`](ase/icons/avatar.png) | 1024 px | GitHub org picture and app logos, on Harbor Night |
+| [`ase/icons/avatar.png`](ase/icons/avatar.png) | 1024 px | GitHub org picture and app logos, transparent |
 | [`ase/icons/og-image.png`](ase/icons/og-image.png) | 1200 × 630 px | Link previews |
 
 ### Badge
