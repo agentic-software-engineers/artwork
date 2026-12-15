@@ -55,7 +55,7 @@
     "base": [0, 45, 90, 135],
     "slope": [30, 60, 120, 150],
     "tolerance": 1,
-    "slopeIcons": ["box", "cloud", "container", "folder-open", "layers", "mail", "package", "play", "rocket", "settings", "warning"]
+    "slopeIcons": ["box", "cloud", "folder-open", "hard-drive", "layers", "mail", "package", "play", "settings", "warning"]
   },
   "gap": 1.25,
   "grid": 0.25,
