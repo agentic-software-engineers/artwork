@@ -2,8 +2,9 @@
  * Keeps the icon set consistent with its construction sheet.
  *
  *   check                 holds every icon in icons/line to icons/construction.json and the rules in
- *                         icons/README.md, and confirms the built files match their sources
- *   build                 writes icons/tide, icons/construction.svg and the README gallery
+ *                         icons/README.md, and confirms the built files and both READMEs match their sources
+ *   build                 writes icons/tide, icons/construction.svg, the gallery in icons/README.md and the
+ *                         icon table in README.md
  *   review <file> [dir]   writes a review page that shows each icon in real use, next to the
  *                         same-named icons in dir when given
  */
@@ -13,6 +14,7 @@ import { join } from "node:path"
 const LINE = "icons/line"
 const TIDE = "icons/tide"
 const README = "icons/README.md"
+const TABLE = "README.md"
 const SHEET = "icons/construction.svg"
 const T = JSON.parse(readFileSync("icons/construction.json", "utf8"))
 
@@ -230,6 +232,18 @@ function readme(list) {
   return text.replace(/<!-- gallery:start -->[\s\S]*<!-- gallery:end -->/, ["<!-- gallery:start -->", ...cells, "<!-- gallery:end -->"].join("\n"))
 }
 
+/** The repository README with its table listing every icon by name, three to a row. */
+function table(list) {
+  const text = readFileSync(TABLE, "utf8")
+  const per = 3
+  const rows = ["| " + Array(per).fill("Icon | Name").join(" | ") + " |", "|" + " --- |".repeat(2 * per)]
+  for (let i = 0; i < list.length; i += per) {
+    const cells = Array.from({ length: per }, (_, k) => list[i + k])
+    rows.push("| " + cells.map((n) => (n ? `<img src="icons/tide/${n}.svg" width="24" alt="${n}"> | \`${n}\`` : " | ")).join(" | ") + " |")
+  }
+  return text.replace(/<!-- icons:start -->[\s\S]*<!-- icons:end -->/, ["<!-- icons:start -->", "", ...rows, "", "<!-- icons:end -->"].join("\n"))
+}
+
 /** The construction sheet as one picture, drawn from icons/construction.json. */
 function sheet() {
   const u = 13, c = T.canvas, cell = c * u, pad = 30, label = 40, top = 56
@@ -340,6 +354,7 @@ function check() {
   for (const n of T.angles.slopeIcons) if (!all.includes(n)) problems.push(`icons/construction.json: lists ${n} under slopeIcons, which has no icon`)
   for (const f of existsSync(TIDE) ? readdirSync(TIDE) : []) if (!all.includes(f.slice(0, -4))) problems.push(`${f}: in icons/tide without a source in icons/line`)
   if (readFileSync(README, "utf8") !== readme(names())) problems.push(`${README}: gallery differs, run node .github/tools/icons.mjs build`)
+  if (readFileSync(TABLE, "utf8") !== table(names())) problems.push(`${TABLE}: icon table differs, run node .github/tools/icons.mjs build`)
   if (!existsSync(SHEET) || readFileSync(SHEET, "utf8") !== sheet()) problems.push(`${SHEET}: differs from icons/construction.json, run node .github/tools/icons.mjs build`)
   if (problems.length) { console.error(problems.join("\n")); process.exit(1) }
   console.log(`${all.length} icons follow the construction sheet`)
@@ -349,8 +364,9 @@ function build() {
   mkdirSync(TIDE, { recursive: true })
   for (const n of names()) writeFileSync(join(TIDE, `${n}.svg`), tide(readFileSync(join(LINE, `${n}.svg`), "utf8")))
   writeFileSync(README, readme(names()))
+  writeFileSync(TABLE, table(names()))
   writeFileSync(SHEET, sheet())
-  console.log("icons/tide, the construction sheet and the gallery written")
+  console.log("icons/tide, the construction sheet, the gallery and the icon table written")
 }
 
 const [command, ...rest] = process.argv.slice(2)
