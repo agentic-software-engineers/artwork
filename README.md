@@ -19,11 +19,11 @@
 | --- | --- | --- |
 | Agentic Software Engineers | <img src="brand/ase/logo/mark/color.svg" width="40" alt=""> | [`brand/`](brand) |
 | .github | <img src="projects/github/logo/mark/color.svg" width="40" alt=""> | [`projects/github/`](projects/github) |
-| Artwork | <img src="projects/artwork/logo/mark/color.svg" width="40" alt=""> | [`projects/artwork/`](projects/artwork) |
-| Dev Container Features | <img src="projects/devcontainer-features/logo/mark/color.svg" width="40" alt=""> | [`projects/devcontainer-features/`](projects/devcontainer-features) |
+| artwork | <img src="projects/artwork/logo/mark/color.svg" width="40" alt=""> | [`projects/artwork/`](projects/artwork) |
+| devcontainer-features | <img src="projects/devcontainer-features/logo/mark/color.svg" width="40" alt=""> | [`projects/devcontainer-features/`](projects/devcontainer-features) |
 | elements | <img src="projects/elements/logo/mark/color.svg" width="40" alt=""> | [`projects/elements/`](projects/elements) |
-| Mosaic | <img src="projects/mosaic/logo/mark/color.svg" width="40" alt=""> | [`projects/mosaic/`](projects/mosaic) |
+| mosaic | <img src="projects/mosaic/logo/mark/color.svg" width="40" alt=""> | [`projects/mosaic/`](projects/mosaic) |
 | mosaic-laravel-php-kits | <img src="projects/mosaic-laravel-php-kits/logo/mark/color.svg" width="40" alt=""> | [`projects/mosaic-laravel-php-kits/`](projects/mosaic-laravel-php-kits) |
 | o3s | <img src="projects/o3s/logo/mark/color.svg" width="40" alt=""> | [`projects/o3s/`](projects/o3s) |
 | taperec | <img src="projects/taperec/logo/mark/color.svg" width="40" alt=""> | [`projects/taperec/`](projects/taperec) |
-| Website | <img src="projects/website/logo/mark/color.svg" width="40" alt=""> | [`projects/website/`](projects/website) |
+| website | <img src="projects/website/logo/mark/color.svg" width="40" alt=""> | [`projects/website/`](projects/website) |

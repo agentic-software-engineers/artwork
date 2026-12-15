@@ -1,4 +1,4 @@
-# Mosaic
+# mosaic
 
 ## Mark
 
@@ -32,3 +32,11 @@
 | [`icons/favicon.ico`](icons/favicon.ico) | 16 + 32 px | Browser tab |
 | [`icons/icon-192.png`](icons/icon-192.png), [`icon-512.png`](icons/icon-512.png) | 192, 512 px | Web app manifest |
 | [`icons/apple-icon.png`](icons/apple-icon.png) | 180 px | iOS home screen, on Harbor Night |
+
+## Social preview
+
+<table>
+    <tr>
+        <td>—</td>
+    </tr>
+</table>
