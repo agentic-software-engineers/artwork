@@ -30,3 +30,11 @@
 | File | Size | Use |
 | --- | --- | --- |
 | — | — | — |
+
+## Social preview
+
+<table>
+    <tr>
+        <td>—</td>
+    </tr>
+</table>
