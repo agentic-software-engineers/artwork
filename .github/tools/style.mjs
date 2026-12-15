@@ -51,6 +51,12 @@ for (const group of ['elements', 'tags', 'lines']) {
     }
   }
 }
+for (const [name, { icon }] of Object.entries(T.kinds)) {
+  if (!icons(icon)) fail(`kinds.${name}.icon: ${icon} is in ${T.icon.set}`)
+}
+const kindIcons = Object.values(T.kinds).map(({ icon }) => icon)
+if (new Set(kindIcons).size !== kindIcons.length) fail('kinds give each kind its own icon')
+if (Object.keys(T.kinds).join() !== Object.keys(T.kinds).sort().join()) fail('kinds are sorted by name')
 for (const [mode, map] of Object.entries(T.ansi)) {
   const keys = ['foreground', 'background', 'cursor', ...Array.from({ length: 16 }, (_, i) => String(i))]
   if (Object.keys(map).sort().join() !== keys.sort().join()) fail(`ansi.${mode} names foreground, background, cursor and 0 to 15`)
