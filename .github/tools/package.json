@@ -4,6 +4,7 @@
   "description": "The Node tools the workflows run, installed from the lockfile beside this file.",
   "devDependencies": {
     "@commitlint/cli": "21.3.0",
-    "@commitlint/config-conventional": "21.3.0"
+    "@commitlint/config-conventional": "21.3.0",
+    "@resvg/resvg-js": "2.6.2"
   }
 }
