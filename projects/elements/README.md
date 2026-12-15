@@ -1,5 +1,15 @@
 # elements
 
+## Files
+
+| File | Size | Use |
+| --- | --- | --- |
+| [`icons/favicon.ico`](icons/favicon.ico) | 16 + 32 px | Browser tab |
+| [`icons/icon-192.png`](icons/icon-192.png) | 192 px | Web app manifest |
+| [`icons/icon-512.png`](icons/icon-512.png) | 512 px | Web app manifest |
+| [`icons/apple-icon.png`](icons/apple-icon.png) | 180 px | iOS home screen, on Harbor Night |
+| [`social-preview.png`](social-preview.png) | 1280 × 640 px | GitHub social preview |
+
 ## Mark
 
 <table>
@@ -25,22 +35,10 @@
     </tr>
 </table>
 
-## Files
-
-| File | Size | Use |
-| --- | --- | --- |
-| [`icons/favicon.ico`](icons/favicon.ico) | 16 + 32 px | Browser tab |
-| [`icons/icon-192.png`](icons/icon-192.png), [`icon-512.png`](icons/icon-512.png) | 192, 512 px | Web app manifest |
-| [`icons/apple-icon.png`](icons/apple-icon.png) | 180 px | iOS home screen, on Harbor Night |
-| [`social-preview.png`](social-preview.png) | 1280 × 640 px | GitHub social preview, upload in [settings](https://github.com/agentic-software-engineers/elements/settings) |
-
 ## Social preview
 
 <table>
     <tr>
         <td><a href="social-preview.png"><img src="social-preview.png" alt="elements social preview" width="100%"></a></td>
-    </tr>
-    <tr>
-        <td>1280 × 640 px, upload in <a href="https://github.com/agentic-software-engineers/elements/settings">settings</a></td>
     </tr>
 </table>
