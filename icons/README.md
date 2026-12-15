@@ -51,6 +51,7 @@ Every icon is built on one construction sheet. Its values live in [`construction
 <img src="tide/arrow-left.svg" width="32" height="32" alt="arrow-left" title="arrow-left">
 <img src="tide/arrow-right.svg" width="32" height="32" alt="arrow-right" title="arrow-right">
 <img src="tide/arrow-up.svg" width="32" height="32" alt="arrow-up" title="arrow-up">
+<img src="tide/arrows-left-right.svg" width="32" height="32" alt="arrows-left-right" title="arrows-left-right">
 <img src="tide/bell.svg" width="32" height="32" alt="bell" title="bell">
 <img src="tide/book.svg" width="32" height="32" alt="book" title="book">
 <img src="tide/bot.svg" width="32" height="32" alt="bot" title="bot">
@@ -77,6 +78,7 @@ Every icon is built on one construction sheet. Its values live in [`construction
 <img src="tide/download.svg" width="32" height="32" alt="download" title="download">
 <img src="tide/edit.svg" width="32" height="32" alt="edit" title="edit">
 <img src="tide/error.svg" width="32" height="32" alt="error" title="error">
+<img src="tide/ethernet-port.svg" width="32" height="32" alt="ethernet-port" title="ethernet-port">
 <img src="tide/external-link.svg" width="32" height="32" alt="external-link" title="external-link">
 <img src="tide/eye.svg" width="32" height="32" alt="eye" title="eye">
 <img src="tide/eye-off.svg" width="32" height="32" alt="eye-off" title="eye-off">
@@ -126,6 +128,7 @@ Every icon is built on one construction sheet. Its values live in [`construction
 <img src="tide/settings.svg" width="32" height="32" alt="settings" title="settings">
 <img src="tide/shield.svg" width="32" height="32" alt="shield" title="shield">
 <img src="tide/shield-check.svg" width="32" height="32" alt="shield-check" title="shield-check">
+<img src="tide/signpost.svg" width="32" height="32" alt="signpost" title="signpost">
 <img src="tide/sun.svg" width="32" height="32" alt="sun" title="sun">
 <img src="tide/tag.svg" width="32" height="32" alt="tag" title="tag">
 <img src="tide/terminal.svg" width="32" height="32" alt="terminal" title="terminal">
