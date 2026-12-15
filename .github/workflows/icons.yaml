@@ -24,5 +24,8 @@ jobs:
         with:
           node-version: 26.15.0
 
-      # hold every icon to the rules in icons/README.md and confirm the built files match the sources
+      # install the brand list at the version the lockfile pins
+      - run: npm ci --prefix .github/tools --ignore-scripts --no-audit --no-fund
+
+      # hold every icon to the construction sheet and the rules, and confirm the built files match the sources
       - run: node .github/tools/icons.mjs check

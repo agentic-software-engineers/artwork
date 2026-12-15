@@ -2,7 +2,8 @@
  * Keeps the icon set consistent with its construction sheet.
  *
  *   check                 holds every icon in brand/icons/line to brand/icons/construction.json and the rules
- *                         in brand/icons/README.md, and confirms the built files and the icon table match their sources
+ *                         below, each failure naming its rule, and confirms the built files and the icon table match
+ *                         their sources
  *   build                 writes brand/icons/tide, brand/icons/construction.svg and the icon table in
  *                         brand/icons/README.md
  *   review <file> [dir]   writes a review page that shows each icon in real use, next to the
@@ -10,6 +11,7 @@
  */
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs"
 import { join } from "node:path"
+import * as simpleIcons from "simple-icons"
 
 const LINE = "brand/icons/line"
 const TIDE = "brand/icons/tide"
@@ -28,6 +30,9 @@ const ELEMENTS = {
 const TIDE_STOPS = [["0", "#4BDFCB"], [".45", "#27BBE5"], ["1", "#3B6FE0"]]
 const GRADIENT = `<defs><linearGradient id="tide" x1="0" y1="0" x2="${T.canvas}" y2="${T.canvas}" gradientUnits="userSpaceOnUse">${TIDE_STOPS.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join("")}</linearGradient></defs>`
 const EPS = 0.1
+// every brand simple-icons carries, by its slug, to keep brand logos out of the set
+const BRANDS = new Map(Object.values(simpleIcons).map((icon) => [icon.slug, icon.title]))
+const slug = (word) => word.toLowerCase().replace(/[^a-z0-9]/g, "")
 const STEP = 0.05
 
 const names = () => readdirSync(LINE).filter((f) => f.endsWith(".svg")).map((f) => f.slice(0, -4)).sort()
@@ -158,9 +163,9 @@ function inspect(name, svg) {
   const { head, tail, elements, bad } = parse(svg)
   const slopeIcon = T.angles.slopeIcons.includes(name)
   const allowed = [...T.angles.base, ...(slopeIcon ? T.angles.slope : []), 180]
-  if (head !== HEAD) fail("must open with the shared <svg> line from brand/icons/README.md")
+  if (head !== HEAD) fail(`must open with this line, so size, colour and stroke live in one place: ${HEAD}`)
   if (tail !== "</svg>") fail("must close with </svg> on its own line")
-  for (const text of bad) fail(`has a line outside the rules: ${text}`)
+  for (const text of bad) fail(`has a line outside the rules, which hold one <path>, <circle>, <ellipse>, <line> or <rect> per line, indented by two spaces and closed with />: ${text}`)
 
   const parts = []
   for (const el of elements) {
@@ -317,6 +322,7 @@ function review(out, compare, only) {
 
 function check() {
   const problems = []
+  const branded = new Set()
   const files = readdirSync(LINE)
   const all = [...new Set(files.map((f) => f.replace(/\.(svg|json)$/, "")))].sort()
   for (const name of all) {
@@ -338,11 +344,17 @@ function check() {
       if (!meta.tags?.length) fail("needs at least one tag")
       if (!meta.categories?.length) fail("needs at least one category")
       for (const c of meta.categories ?? []) if (!T.categories.includes(c)) fail(`has the category ${c}, brand/icons/construction.json lists ${T.categories.join(", ")}`)
+      for (const word of [name, ...(meta.aliases ?? [])]) {
+        if (!BRANDS.has(slug(word))) continue
+        branded.add(word)
+        if (!T.genericNames.includes(word)) fail(`is called ${word}, the brand ${BRANDS.get(slug(word))} in simple-icons, and brand logos stay out of the set. A word that names a generic shape here goes under genericNames in brand/icons/construction.json`)
+      }
     }
 
     const built = join(TIDE, `${name}.svg`)
     if (!existsSync(built) || readFileSync(built, "utf8") !== tide(svg)) fail("differs from brand/icons/tide, run node .github/tools/icons.mjs build")
   }
+  for (const n of T.genericNames) if (!branded.has(n)) problems.push(`brand/icons/construction.json: lists ${n} under genericNames, which names no icon or alias that is a brand`)
   for (const n of T.angles.slopeIcons) if (!all.includes(n)) problems.push(`brand/icons/construction.json: lists ${n} under slopeIcons, which has no icon`)
   for (const f of existsSync(TIDE) ? readdirSync(TIDE) : []) if (!all.includes(f.slice(0, -4))) problems.push(`${f}: in brand/icons/tide without a source in brand/icons/line`)
   if (readFileSync(README, "utf8") !== table(names())) problems.push(`${README}: icon table differs, run node .github/tools/icons.mjs build`)
