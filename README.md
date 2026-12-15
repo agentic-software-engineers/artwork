@@ -15,15 +15,19 @@
   <b>Draw the mark. Push the code. Get the brand.</b>
 </p>
 
-| Project | Mark | Folder |
+<!-- projects:start -->
+
+| Icon | Project | Folder |
 | --- | --- | --- |
-| Agentic Software Engineers | <img src="brand/ase/logo/mark/color.svg" width="40" alt=""> | [`brand/`](brand) |
-| .github | <img src="projects/github/logo/mark/color.svg" width="40" alt=""> | [`projects/github/`](projects/github) |
-| artwork | <img src="projects/artwork/logo/mark/color.svg" width="40" alt=""> | [`projects/artwork/`](projects/artwork) |
-| devcontainer-features | <img src="projects/devcontainer-features/logo/mark/color.svg" width="40" alt=""> | [`projects/devcontainer-features/`](projects/devcontainer-features) |
-| elements | <img src="projects/elements/logo/mark/color.svg" width="40" alt=""> | [`projects/elements/`](projects/elements) |
-| mosaic | <img src="projects/mosaic/logo/mark/color.svg" width="40" alt=""> | [`projects/mosaic/`](projects/mosaic) |
-| mosaic-laravel-php-kits | <img src="projects/mosaic-laravel-php-kits/logo/mark/color.svg" width="40" alt=""> | [`projects/mosaic-laravel-php-kits/`](projects/mosaic-laravel-php-kits) |
-| o3s | <img src="projects/o3s/logo/mark/color.svg" width="40" alt=""> | [`projects/o3s/`](projects/o3s) |
-| taperec | <img src="projects/taperec/logo/mark/color.svg" width="40" alt=""> | [`projects/taperec/`](projects/taperec) |
-| website | <img src="projects/website/logo/mark/color.svg" width="40" alt=""> | [`projects/website/`](projects/website) |
+| <img src="brand/ase/logo/mark/color.svg" width="40" alt=""> | Agentic Software Engineers | [`brand/`](brand) |
+| <img src="projects/github/logo/mark/color.svg" width="40" alt=""> | .github | [`projects/github/`](projects/github) |
+| <img src="projects/artwork/logo/mark/color.svg" width="40" alt=""> | artwork | [`projects/artwork/`](projects/artwork) |
+| <img src="projects/devcontainer-features/logo/mark/color.svg" width="40" alt=""> | devcontainer-features | [`projects/devcontainer-features/`](projects/devcontainer-features) |
+| <img src="projects/elements/logo/mark/color.svg" width="40" alt=""> | elements | [`projects/elements/`](projects/elements) |
+| <img src="projects/mosaic/logo/mark/color.svg" width="40" alt=""> | mosaic | [`projects/mosaic/`](projects/mosaic) |
+| <img src="projects/mosaic-laravel-php-kits/logo/mark/color.svg" width="40" alt=""> | mosaic-laravel-php-kits | [`projects/mosaic-laravel-php-kits/`](projects/mosaic-laravel-php-kits) |
+| <img src="projects/o3s/logo/mark/color.svg" width="40" alt=""> | o3s | [`projects/o3s/`](projects/o3s) |
+| <img src="projects/taperec/logo/mark/color.svg" width="40" alt=""> | taperec | [`projects/taperec/`](projects/taperec) |
+| <img src="projects/website/logo/mark/color.svg" width="40" alt=""> | website | [`projects/website/`](projects/website) |
+
+<!-- projects:end -->

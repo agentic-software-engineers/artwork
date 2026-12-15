@@ -1,5 +1,15 @@
 # mosaic-laravel-php-kits
 
+## Files
+
+| File | Size | Use |
+| --- | --- | --- |
+| `icons/favicon.ico` | — | — |
+| `icons/icon-192.png` | — | — |
+| `icons/icon-512.png` | — | — |
+| `icons/apple-icon.png` | — | — |
+| `social-preview.png` | — | — |
+
 ## Mark
 
 <table>
@@ -24,12 +34,6 @@
         <td><a href="logo/mark/black.svg"><img src="logo/mark/black.svg" width="90"></a></td>
     </tr>
 </table>
-
-## Files
-
-| File | Size | Use |
-| --- | --- | --- |
-| — | — | — |
 
 ## Social preview
 

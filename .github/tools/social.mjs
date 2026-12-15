@@ -1,17 +1,21 @@
-// Builds each repository's GitHub social preview from its mark, the ASE lockup and the dark tokens, and checks the committed images.
+// Builds each repository's GitHub social preview from its mark, the ASE lockup and the dark tokens, writes every project's
+// README and the root README's project table in one shape, and checks the committed files against the build.
 // usage: node .github/tools/social.mjs build | check
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { Resvg } from '@resvg/resvg-js'
 
-// each repository by its folder here, with the title and tagline of its README
+// every project is titled by its folder name, with .github for the folder github, in its README and its preview
+const title = (dir) => (dir === 'github' ? '.github' : dir)
+
+// each repository by its folder here, with the tagline of its README
 const REPOS = [
-  { dir: 'artwork', name: 'Artwork', tagline: 'Draw the mark. Push the code. Get the brand.' },
-  { dir: 'devcontainer-features', name: 'Dev Container Features', tagline: 'Pick the tool. Add one line. Get the environment.' },
-  { dir: 'elements', name: 'elements', tagline: 'Pick the component. Build the view. Get the look.' },
-  { dir: 'github', name: '.github', tagline: 'Change it here. Check it everywhere. Stay aligned.' },
-  { dir: 'o3s', name: 'o3s', tagline: 'Open the projects. Run the agents. Stay locked down.' },
-  { dir: 'taperec', name: 'taperec', tagline: 'Describe the steps. Push the code. Get the video.' },
-  { dir: 'website', name: 'Website', tagline: 'Add the page. Push the code. Get the site.' },
+  { dir: 'artwork', tagline: 'Draw the mark. Push the code. Get the brand.' },
+  { dir: 'devcontainer-features', tagline: 'Pick the tool. Add one line. Get the environment.' },
+  { dir: 'elements', tagline: 'Pick the component. Build the view. Get the look.' },
+  { dir: 'github', tagline: 'Change it here. Check it everywhere. Stay aligned.' },
+  { dir: 'o3s', tagline: 'Open the projects. Run the agents. Stay locked down.' },
+  { dir: 'taperec', tagline: 'Describe the steps. Push the code. Get the video.' },
+  { dir: 'website', tagline: 'Add the page. Push the code. Get the site.' },
 ]
 
 // GitHub's social preview: 1280 by 640, solid ground, under 1 MB
@@ -55,7 +59,8 @@ function fit(s, { size, weight, min }, width) {
   return Math.max(min, Math.min(size, (size * width) / measured))
 }
 
-function preview({ dir, name, tagline }) {
+function preview({ dir, tagline }) {
+  const name = title(dir)
   const textLeft = MARGIN + MARK + GAP
   const width = W - MARGIN - textLeft
   const nameSize = fit(name, NAME, width)
@@ -97,8 +102,53 @@ for (const repo of REPOS) {
   else if (command === 'check' && (!existsSync(path) || !png.equals(readFileSync(path)))) errors.push(`${path} matches the build, run node .github/tools/social.mjs build`)
   else if (command !== 'build' && command !== 'check') errors.push('usage: node .github/tools/social.mjs build | check')
 }
+// every project folder
+const PROJECTS = readdirSync('projects', { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name)
+
+// the files every project carries, in one order, with one wording
+const FILES = [
+  ['icons/favicon.ico', '16 + 32 px', 'Browser tab'],
+  ['icons/icon-192.png', '192 px', 'Web app manifest'],
+  ['icons/icon-512.png', '512 px', 'Web app manifest'],
+  ['icons/apple-icon.png', '180 px', 'iOS home screen, on Harbor Night'],
+  ['social-preview.png', '1280 × 640 px', 'GitHub social preview'],
+]
+
+// a project's README: Files, Mark and Social preview, in that order, a missing file shown as a dash
+function readme(dir) {
+  const has = (file) => existsSync(`projects/${dir}/${file}`)
+  const files = FILES.map(([file, size, use]) => (has(file) ? `| [\`${file}\`](${file}) | ${size} | ${use} |` : `| \`${file}\` | — | — |`))
+  const cell = (file) => `        <td><a href="${file}"><img src="${file}" width="90"></a></td>`
+  const mark = ['color', 'white', 'black'].flatMap((tone) => ['    <tr>', `        <th>${tone}</th>`, cell(`logo/mark/${tone}.png`), cell(`logo/mark/${tone}.svg`), '    </tr>'])
+  const preview = has('social-preview.png')
+    ? `        <td><a href="social-preview.png"><img src="social-preview.png" alt="${title(dir)} social preview" width="100%"></a></td>`
+    : '        <td>—</td>'
+  return [
+    `# ${title(dir)}`, '',
+    '## Files', '', '| File | Size | Use |', '| --- | --- | --- |', ...files, '',
+    '## Mark', '', '<table>', '    <tr>', '        <th></th>', '        <th>PNG</th>', '        <th>SVG</th>', '    </tr>', ...mark, '</table>', '',
+    '## Social preview', '', '<table>', '    <tr>', preview, '    </tr>', '</table>', '',
+  ].join('\n')
+}
+
+// the root README's table: the brand, then every project sorted by its title
+function table(text) {
+  const row = (mark, name, folder) => `| <img src="${mark}" width="40" alt=""> | ${name} | [\`${folder}/\`](${folder}) |`
+  const rows = PROJECTS.map(title).sort().map((name) => (name === '.github' ? 'github' : name))
+    .map((dir) => row(`projects/${dir}/logo/mark/color.svg`, title(dir), `projects/${dir}`))
+  const lines = ['| Icon | Project | Folder |', '| --- | --- | --- |', row('brand/ase/logo/mark/color.svg', 'Agentic Software Engineers', 'brand'), ...rows]
+  return text.replace(/<!-- projects:start -->[\s\S]*<!-- projects:end -->/, ['<!-- projects:start -->', '', ...lines, '', '<!-- projects:end -->'].join('\n'))
+}
+
+const pages = Object.fromEntries(PROJECTS.map((dir) => [`projects/${dir}/README.md`, readme(dir)]))
+pages['README.md'] = table(readFileSync('README.md', 'utf8'))
+for (const [path, text] of Object.entries(pages)) {
+  if (command === 'build') writeFileSync(path, text)
+  else if (command === 'check' && (!existsSync(path) || readFileSync(path, 'utf8') !== text)) errors.push(`${path} matches the build, run node .github/tools/social.mjs build`)
+}
+
 if (errors.length) {
   for (const message of new Set(errors)) console.error(message)
   process.exit(1)
 }
-console.log(`${REPOS.length} social previews ${command === 'build' ? 'written' : 'match the marks, lockup and tokens'}`)
+console.log(`${REPOS.length} social previews and ${PROJECTS.length} project READMEs ${command === 'build' ? 'written' : 'match the build'}`)
