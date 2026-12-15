@@ -15,8 +15,6 @@
   <b>Draw the mark. Push the code. Get the brand.</b>
 </p>
 
-Marks, icons and colours for every product, ready to use.
-
 ## Agentic Software Engineers
 
 ### Mark
