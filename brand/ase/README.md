@@ -77,4 +77,4 @@
 | Command | Does |
 | --- | --- |
 | `node .github/tools/logo.mjs build` | Draws the lockup from the badge |
-| `node .github/tools/social.mjs build` | Draws every product's social preview from its mark, the lockup and the style tokens |
+| `node .github/tools/social.mjs build` | Draws every project's social preview from its mark, the lockup and the style tokens |

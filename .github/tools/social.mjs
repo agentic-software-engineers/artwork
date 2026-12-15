@@ -65,7 +65,7 @@ function preview({ dir, name, tagline }) {
   const ink = bbox(block)
   const centre = (H - SIGNATURE.bottom - SIGNATURE.height) / 2
   const signatureTop = H - SIGNATURE.bottom - SIGNATURE.height
-  const parts = [nest(`products/${dir}/logo/mark/color.svg`, 'mark', MARGIN, centre - MARK / 2, MARK), nest('brand/ase/logo/lockup/dark.svg', 'lockup', MARGIN, signatureTop, SIGNATURE.height)]
+  const parts = [nest(`projects/${dir}/logo/mark/color.svg`, 'mark', MARGIN, centre - MARK / 2, MARK), nest('brand/ase/logo/lockup/dark.svg', 'lockup', MARGIN, signatureTop, SIGNATURE.height)]
   const page = (body) => `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="${COLOR.ground}"/>${body}</svg>`
   const words = `<g transform="translate(${round(textLeft - ink.x)} ${round(centre - ink.y - ink.height / 2)})">${block}</g>`
   return { svg: page(parts[0].svg + words + parts[1].svg), alone: parts.map((part) => ({ svg: page(part.svg), box: part.box })) }
@@ -85,7 +85,7 @@ function same(pixels, alone, [x, y, w, h]) {
 const command = process.argv[2]
 const errors = []
 for (const repo of REPOS) {
-  const path = `products/${repo.dir}/social-preview.png`
+  const path = `projects/${repo.dir}/social-preview.png`
   const { svg, alone } = preview(repo)
   const image = render(svg).render()
   const png = image.asPng()
