@@ -57,6 +57,20 @@ The mark beside the "ASE" lettering, for top bars and headers. Both are taken fr
     </tr>
 </table>
 
+### Social previews
+
+Each repository's GitHub social preview, 1280 × 640 on Harbor Night, with its mark, title and tagline and the ASE lockup. `node .github/tools/social.mjs build` draws them all from the marks, the lockup and the tokens. GitHub takes them by hand under the repository's settings, in Social preview.
+
+| Repository | Preview | Upload |
+| --- | --- | --- |
+| .github | [`github/social-preview.png`](github/social-preview.png) | [settings](https://github.com/agentic-software-engineers/.github/settings) |
+| Artwork | [`artwork/social-preview.png`](artwork/social-preview.png) | [settings](https://github.com/agentic-software-engineers/artwork/settings) |
+| Dev Container Features | [`devcontainer-features/social-preview.png`](devcontainer-features/social-preview.png) | [settings](https://github.com/agentic-software-engineers/devcontainer-features/settings) |
+| elements | [`elements/social-preview.png`](elements/social-preview.png) | [settings](https://github.com/agentic-software-engineers/elements/settings) |
+| o3s | [`o3s/social-preview.png`](o3s/social-preview.png) | [settings](https://github.com/agentic-software-engineers/o3s/settings) |
+| taperec | [`taperec/social-preview.png`](taperec/social-preview.png) | [settings](https://github.com/agentic-software-engineers/taperec/settings) |
+| Website | [`website/social-preview.png`](website/social-preview.png) | [settings](https://github.com/agentic-software-engineers/agentic-software-engineers.github.io/settings) |
+
 ### Icons
 
 | File | Size | Use |
