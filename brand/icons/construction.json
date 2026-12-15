@@ -58,6 +58,7 @@
     "slopeIcons": ["activity", "box", "cloud", "folder-open", "hard-drive", "layers", "mail", "package", "play", "settings", "warning"]
   },
   "gap": 1.25,
+  "genericNames": ["box", "x"],
   "grid": 0.25,
   "categories": ["account", "actions", "arrows", "communication", "development", "devices", "files", "infrastructure", "layout", "media", "navigation", "network", "security", "shapes", "status", "time", "weather"]
 }

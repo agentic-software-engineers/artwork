@@ -1,45 +1,13 @@
 # Icons
 
-## Variants
-
-| Folder | Stroke | Use |
-| --- | --- | --- |
-| [`line/`](line) | `currentColor` | Interfaces, in the colour of the text around it |
-| [`tide/`](tide) | Tide gradient | Accents, cards and READMEs, built from `line/` |
-
-## Construction
-
 <img src="construction.svg" alt="Icon construction sheet" width="100%">
 
-| Rule | Value |
+## Commands
+
+| Command | Does |
 | --- | --- |
-| Angles | Lines run at 0, 45 or 90 degrees. Icons under `slopeIcons` may also use 30 and 60 degrees, where the slope carries the meaning |
-| Detail | The fewest parts that still read at 16 px |
-| Gap | Two parts meet or keep 1.25 px between their strokes. Ink of a third part may fill that space |
-| Grid | Points sit on the 0.25 px grid. Sloped lines keep their exact slope |
-| Keyshapes | Each icon fits the circle, the square, the portrait or landscape rectangle, or the triangle |
-| Live area | Centre lines stay inside 1.5 to 14.5 on the 16 px canvas |
-| Radii | Right-angled corners round with 1.5, or 1 on parts under 6 px. Arrowheads, chevrons and ticks keep their point |
-| Values | [`construction.json`](construction.json), drawn as the sheet above |
-
-## Files
-
-| Rule | Value |
-| --- | --- |
-| Brand logos | Stay out of the set |
-| Drawing | `path`, `circle`, `ellipse`, `line` and `rect`, one element per line, indented by two spaces, geometry only, absolute commands `M L H V C Q A Z` |
-| First line | `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">` |
-| JSON | Sorted lists of tags, categories and aliases, categories from `construction.json` |
-| Name | Kebab-case, saying what the icon shows, such as `arrow-left` or `folder-open`, as `line/<name>.svg` and `line/<name>.json` |
-
-## Add or change an icon
-
-| Step | Do |
-| --- | --- |
-| 1 | Draw `line/<name>.svg` and write `line/<name>.json` |
-| 2 | Build the Tide variant, the sheet and the icon table: `node .github/tools/icons.mjs build` |
-| 3 | Check the set against the sheet: `node .github/tools/icons.mjs check` |
-| 4 | Review it in real use, light and dark: `node .github/tools/icons.mjs review review.html` |
+| `node .github/tools/icons.mjs build` | Writes `tide/`, the sheet and the icon table from `line/` |
+| `node .github/tools/icons.mjs check` | Fails on any icon that breaks a rule of the sheet, and names the rule |
 
 ## Icons
 
