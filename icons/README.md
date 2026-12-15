@@ -70,8 +70,11 @@ Every icon in `line/` follows these rules, and the check in CI holds each one to
 <img src="tide/error.svg" width="32" height="32" alt="error" title="error">
 <img src="tide/external-link.svg" width="32" height="32" alt="external-link" title="external-link">
 <img src="tide/eye.svg" width="32" height="32" alt="eye" title="eye">
+<img src="tide/eye-off.svg" width="32" height="32" alt="eye-off" title="eye-off">
 <img src="tide/file.svg" width="32" height="32" alt="file" title="file">
 <img src="tide/filter.svg" width="32" height="32" alt="filter" title="filter">
+<img src="tide/fingerprint.svg" width="32" height="32" alt="fingerprint" title="fingerprint">
+<img src="tide/firewall.svg" width="32" height="32" alt="firewall" title="firewall">
 <img src="tide/folder.svg" width="32" height="32" alt="folder" title="folder">
 <img src="tide/folder-open.svg" width="32" height="32" alt="folder-open" title="folder-open">
 <img src="tide/globe.svg" width="32" height="32" alt="globe" title="globe">
@@ -86,6 +89,7 @@ Every icon in `line/` follows these rules, and the check in CI holds each one to
 <img src="tide/link.svg" width="32" height="32" alt="link" title="link">
 <img src="tide/list.svg" width="32" height="32" alt="list" title="list">
 <img src="tide/lock.svg" width="32" height="32" alt="lock" title="lock">
+<img src="tide/lock-open.svg" width="32" height="32" alt="lock-open" title="lock-open">
 <img src="tide/mail.svg" width="32" height="32" alt="mail" title="mail">
 <img src="tide/memory.svg" width="32" height="32" alt="memory" title="memory">
 <img src="tide/menu.svg" width="32" height="32" alt="menu" title="menu">
@@ -96,12 +100,15 @@ Every icon in `line/` follows these rules, and the check in CI holds each one to
 <img src="tide/package.svg" width="32" height="32" alt="package" title="package">
 <img src="tide/panel-left.svg" width="32" height="32" alt="panel-left" title="panel-left">
 <img src="tide/play.svg" width="32" height="32" alt="play" title="play">
+<img src="tide/plug.svg" width="32" height="32" alt="plug" title="plug">
 <img src="tide/plus.svg" width="32" height="32" alt="plus" title="plus">
 <img src="tide/refresh.svg" width="32" height="32" alt="refresh" title="refresh">
+<img src="tide/router.svg" width="32" height="32" alt="router" title="router">
 <img src="tide/search.svg" width="32" height="32" alt="search" title="search">
 <img src="tide/server.svg" width="32" height="32" alt="server" title="server">
 <img src="tide/settings.svg" width="32" height="32" alt="settings" title="settings">
 <img src="tide/shield.svg" width="32" height="32" alt="shield" title="shield">
+<img src="tide/shield-check.svg" width="32" height="32" alt="shield-check" title="shield-check">
 <img src="tide/sun.svg" width="32" height="32" alt="sun" title="sun">
 <img src="tide/tag.svg" width="32" height="32" alt="tag" title="tag">
 <img src="tide/terminal.svg" width="32" height="32" alt="terminal" title="terminal">
@@ -109,5 +116,6 @@ Every icon in `line/` follows these rules, and the check in CI holds each one to
 <img src="tide/upload.svg" width="32" height="32" alt="upload" title="upload">
 <img src="tide/user.svg" width="32" height="32" alt="user" title="user">
 <img src="tide/warning.svg" width="32" height="32" alt="warning" title="warning">
+<img src="tide/wifi.svg" width="32" height="32" alt="wifi" title="wifi">
 <img src="tide/x.svg" width="32" height="32" alt="x" title="x">
 <!-- gallery:end -->
