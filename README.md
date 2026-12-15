@@ -42,6 +42,65 @@
     </tr>
 </table>
 
+### Lockup
+
+The mark and the wordmark side by side, for top bars and headers. Color with white text goes on dark grounds.
+
+<table>
+    <tr>
+        <th></th>
+        <th>PNG</th>
+        <th>SVG</th>
+    </tr>
+    <tr>
+        <th>color</th>
+        <td><a href="ase/logo/lockup/color.png"><img src="ase/logo/lockup/color.png" width="240"></a></td>
+        <td><a href="ase/logo/lockup/color.svg"><img src="ase/logo/lockup/color.svg" width="240"></a></td>
+    </tr>
+    <tr>
+        <th>color-white-text</th>
+        <td><a href="ase/logo/lockup/color-white-text.png"><img src="ase/logo/lockup/color-white-text.png" width="240"></a></td>
+        <td><a href="ase/logo/lockup/color-white-text.svg"><img src="ase/logo/lockup/color-white-text.svg" width="240"></a></td>
+    </tr>
+    <tr>
+        <th>white</th>
+        <td><a href="ase/logo/lockup/white.png"><img src="ase/logo/lockup/white.png" width="240"></a></td>
+        <td><a href="ase/logo/lockup/white.svg"><img src="ase/logo/lockup/white.svg" width="240"></a></td>
+    </tr>
+    <tr>
+        <th>black</th>
+        <td><a href="ase/logo/lockup/black.png"><img src="ase/logo/lockup/black.png" width="240"></a></td>
+        <td><a href="ase/logo/lockup/black.svg"><img src="ase/logo/lockup/black.svg" width="240"></a></td>
+    </tr>
+</table>
+
+### Wordmark
+
+"ASE" in Geist Bold, slanted to the mark and set as outlines. The caps line up with the mark's two upper blocks. `node .github/tools/logo.mjs build` draws the wordmark and the lockup from the mark and the font.
+
+<table>
+    <tr>
+        <th></th>
+        <th>PNG</th>
+        <th>SVG</th>
+    </tr>
+    <tr>
+        <th>color</th>
+        <td><a href="ase/logo/wordmark/color.png"><img src="ase/logo/wordmark/color.png" width="150"></a></td>
+        <td><a href="ase/logo/wordmark/color.svg"><img src="ase/logo/wordmark/color.svg" width="150"></a></td>
+    </tr>
+    <tr>
+        <th>white</th>
+        <td><a href="ase/logo/wordmark/white.png"><img src="ase/logo/wordmark/white.png" width="150"></a></td>
+        <td><a href="ase/logo/wordmark/white.svg"><img src="ase/logo/wordmark/white.svg" width="150"></a></td>
+    </tr>
+    <tr>
+        <th>black</th>
+        <td><a href="ase/logo/wordmark/black.png"><img src="ase/logo/wordmark/black.png" width="150"></a></td>
+        <td><a href="ase/logo/wordmark/black.svg"><img src="ase/logo/wordmark/black.svg" width="150"></a></td>
+    </tr>
+</table>
+
 ### Icons
 
 | File | Size | Use |
@@ -78,7 +137,7 @@ The badge marks a project built by agents and harnessed by ASE. It spans the ful
 
 [`style/tokens.json`](style/tokens.json) holds the look that diagrams and terminal screens are drawn in. It sets the fonts, type scale, grid, strokes and radii. Each colour role is given for light and dark and names the file it comes from. The file also maps diagram elements, tags and lines to those roles, and the 16 ANSI colours to them. Each element kind, such as daemon or vm, has exactly one icon, and the name and technology go in the label. Alert and caution are the only colours defined there, taken from the palette's lightness range so that they reach 4.5:1. `node .github/tools/style.mjs` checks each value against its source, each reference and each text contrast.
 
-The fonts are [Geist and Geist Mono](fonts/geist-1.10.0) from [vercel/geist-font](https://github.com/vercel/geist-font) under the [SIL Open Font License](fonts/geist-1.10.0/OFL.txt).
+The fonts are [Geist, Geist Bold and Geist Mono](fonts/geist-1.10.0) from [vercel/geist-font](https://github.com/vercel/geist-font) under the [SIL Open Font License](fonts/geist-1.10.0/OFL.txt).
 
 ## artwork
 

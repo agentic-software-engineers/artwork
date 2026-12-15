@@ -1,0 +1,26 @@
+name: Check logo
+on:
+  pull_request:
+  merge_group:
+
+permissions:
+  contents: read
+
+jobs:
+  logo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # provide the Node runtime the check runs on
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.15.0
+
+      # install the font reader and the renderer at the versions the lockfile pins
+      - run: npm ci --prefix .github/tools --ignore-scripts --no-audit --no-fund
+
+      # confirm the wordmark and lockup files match a fresh build from the mark and Geist Bold
+      - run: node .github/tools/logo.mjs check
