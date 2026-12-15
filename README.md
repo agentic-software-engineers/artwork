@@ -6,10 +6,10 @@
 </p>
 
 <p align="center">
-  <img src="projects/artwork/logo/mark/color.svg" alt="Artwork logo" width="170">
+  <img src="projects/artwork/logo/mark/color.svg" alt="artwork logo" width="170">
 </p>
 
-<h1 align="center">Artwork</h1>
+<h1 align="center">artwork</h1>
 
 <p align="center">
   <b>Draw the mark. Push the code. Get the brand.</b>
