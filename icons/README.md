@@ -47,6 +47,7 @@ Every icon is built on one construction sheet. Its values live in [`construction
 
 <!-- gallery:start -->
 <img src="tide/activity.svg" width="32" height="32" alt="activity" title="activity">
+<img src="tide/app-window.svg" width="32" height="32" alt="app-window" title="app-window">
 <img src="tide/arrow-down.svg" width="32" height="32" alt="arrow-down" title="arrow-down">
 <img src="tide/arrow-left.svg" width="32" height="32" alt="arrow-left" title="arrow-left">
 <img src="tide/arrow-right.svg" width="32" height="32" alt="arrow-right" title="arrow-right">
@@ -136,6 +137,7 @@ Every icon is built on one construction sheet. Its values live in [`construction
 <img src="tide/upload.svg" width="32" height="32" alt="upload" title="upload">
 <img src="tide/user.svg" width="32" height="32" alt="user" title="user">
 <img src="tide/variable.svg" width="32" height="32" alt="variable" title="variable">
+<img src="tide/vm-nested.svg" width="32" height="32" alt="vm-nested" title="vm-nested">
 <img src="tide/warning.svg" width="32" height="32" alt="warning" title="warning">
 <img src="tide/wifi.svg" width="32" height="32" alt="wifi" title="wifi">
 <img src="tide/workflow.svg" width="32" height="32" alt="workflow" title="workflow">
