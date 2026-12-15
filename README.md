@@ -42,6 +42,21 @@
     </tr>
 </table>
 
+### Lockup
+
+The mark beside the "ASE" lettering, for top bars and headers. Both are taken from the badge, so the two always match. `node .github/tools/logo.mjs build` draws them again after a change to the badge.
+
+<table>
+    <tr>
+        <th>light</th>
+        <td><a href="ase/logo/lockup/light.svg"><img src="ase/logo/lockup/light.svg" width="240"></a></td>
+    </tr>
+    <tr>
+        <th>dark</th>
+        <td><a href="ase/logo/lockup/dark.svg"><img src="ase/logo/lockup/dark.svg" width="240"></a></td>
+    </tr>
+</table>
+
 ### Icons
 
 | File | Size | Use |
