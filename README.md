@@ -74,6 +74,12 @@ The badge marks a project built by agents and harnessed by ASE. It spans the ful
     </tr>
 </table>
 
+### Style
+
+[`style/tokens.json`](style/tokens.json) holds the look that diagrams and terminal screens are drawn in. It sets the fonts, type scale, grid, strokes and radii. Each colour role is given for light and dark and names the file it comes from. The file also maps diagram elements, tags and lines to those roles, and the 16 ANSI colours to them. Alert and caution are the only colours defined there, taken from the palette's lightness range so that they reach 4.5:1. `node .github/tools/style.mjs` checks each value against its source, each reference and each text contrast.
+
+The fonts are [Geist and Geist Mono](fonts/geist-1.10.0) from [vercel/geist-font](https://github.com/vercel/geist-font) under the [SIL Open Font License](fonts/geist-1.10.0/OFL.txt).
+
 ## artwork
 
 ### Logos

@@ -36,6 +36,7 @@
         "devcontainer-features",
         "docs",
         "elements",
+        "fonts",
         "github",
         "icons",
         "mosaic",
@@ -43,6 +44,7 @@
         "o3s",
         "repo",
         "scripts",
+        "style",
         "taperec",
         "website"
       ]
