@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="url(#tide)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <defs><linearGradient id="tide" x1="0" y1="0" x2="16" y2="16" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4BDFCB"/><stop offset=".45" stop-color="#27BBE5"/><stop offset="1" stop-color="#3B6FE0"/></linearGradient></defs>
+  <circle cx="8" cy="3.25" r="1.75"/>
+  <circle cx="12.75" cy="8" r="1.75"/>
+  <circle cx="8" cy="12.75" r="1.75"/>
+  <circle cx="3.25" cy="8" r="1.75"/>
+  <path d="M9.25 4.5 L11.5 6.75"/>
+  <path d="M11.5 9.25 L9.25 11.5"/>
+  <path d="M6.75 11.5 L4.5 9.25"/>
+  <path d="M4.5 6.75 L6.75 4.5"/>
+</svg>
