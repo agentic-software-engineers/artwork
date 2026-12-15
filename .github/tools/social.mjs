@@ -13,6 +13,8 @@ const REPOS = [
   { dir: 'devcontainer-features', tagline: 'Pick the tool. Add one line. Get the environment.' },
   { dir: 'elements', tagline: 'Pick the component. Build the view. Get the look.' },
   { dir: 'github', tagline: 'Change it here. Check it everywhere. Stay aligned.' },
+  { dir: 'mosaic', tagline: 'Write the issue. Run the agents. Get the pull request.' },
+  { dir: 'mosaic-laravel-php-kits', tagline: 'Pick the kit. Write the issue. Get the app.' },
   { dir: 'o3s', tagline: 'Open the projects. Run the agents. Stay locked down.' },
   { dir: 'taperec', tagline: 'Describe the steps. Push the code. Get the video.' },
   { dir: 'website', tagline: 'Add the page. Push the code. Get the site.' },

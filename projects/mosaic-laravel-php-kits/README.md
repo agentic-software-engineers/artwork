@@ -8,7 +8,7 @@
 | `icons/icon-192.png` | — | — |
 | `icons/icon-512.png` | — | — |
 | `icons/apple-icon.png` | — | — |
-| `social-preview.png` | — | — |
+| [`social-preview.png`](social-preview.png) | 1280 × 640 px | GitHub social preview |
 
 ## Mark
 
@@ -39,6 +39,6 @@
 
 <table>
     <tr>
-        <td>—</td>
+        <td><a href="social-preview.png"><img src="social-preview.png" alt="mosaic-laravel-php-kits social preview" width="100%"></a></td>
     </tr>
 </table>
