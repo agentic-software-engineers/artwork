@@ -24,5 +24,5 @@ jobs:
         with:
           node-version: 26.15.0
 
-      # hold style/tokens.json to its sources, references and contrast
+      # hold brand/style/tokens.json to its sources, references and contrast
       - run: node .github/tools/style.mjs

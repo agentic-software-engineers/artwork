@@ -1,7 +1,7 @@
-// Holds style/tokens.json to its sources: every colour comes from a cited file, every reference resolves and text reaches 4.5:1.
+// Holds brand/style/tokens.json to its sources: every colour comes from a cited file, every reference resolves and text reaches 4.5:1.
 import { existsSync, readFileSync } from 'node:fs'
 
-const T = JSON.parse(readFileSync('style/tokens.json', 'utf8'))
+const T = JSON.parse(readFileSync('brand/style/tokens.json', 'utf8'))
 const errors = []
 const fail = (message) => errors.push(message)
 
@@ -24,7 +24,7 @@ for (const [mode, colours] of Object.entries(T.modes)) {
   if (Object.keys(colours).join() !== roles.join()) fail(`modes.${mode} has the same roles as modes.light`)
   for (const [role, { value, source, oklch }] of Object.entries(colours)) {
     if (!/^#[0-9a-f]{6}$/.test(value)) fail(`modes.${mode}.${role}: ${value} is a lowercase #rrggbb value`)
-    if (source === 'style/tokens.json') {
+    if (source === 'brand/style/tokens.json') {
       if (!oklch) fail(`modes.${mode}.${role}: a value defined here names its oklch`)
     } else if (!existsSync(source) || !readFileSync(source, 'utf8').toLowerCase().includes(value)) {
       fail(`modes.${mode}.${role}: ${value} appears in ${source}`)
@@ -42,7 +42,7 @@ for (const [mode, colours] of Object.entries(T.modes)) {
 // references name a role, a stroke width, a radius, a type style or an icon
 const icons = (name) => existsSync(`${T.icon.set}/${name}.svg`)
 const known = { fill: roles, stroke: roles, width: Object.keys(T.stroke), radius: Object.keys(T.radius), name: Object.keys(T.type), type: Object.keys(T.type), opacity: ['depth'] }
-const palette = readFileSync('colors/tokens.json', 'utf8').toLowerCase()
+const palette = readFileSync('brand/colors/tokens.json', 'utf8').toLowerCase()
 for (const group of ['elements', 'tags', 'lines']) {
   for (const [name, spec] of Object.entries(T[group])) {
     for (const [key, value] of Object.entries(spec)) {
@@ -61,7 +61,7 @@ for (const [mode, map] of Object.entries(T.ansi)) {
   const keys = ['foreground', 'background', 'cursor', ...Array.from({ length: 16 }, (_, i) => String(i))]
   if (Object.keys(map).sort().join() !== keys.sort().join()) fail(`ansi.${mode} names foreground, background, cursor and 0 to 15`)
   for (const [key, value] of Object.entries(map)) {
-    if (!roles.includes(value) && !(/^#[0-9a-f]{6}$/.test(value) && palette.includes(value))) fail(`ansi.${mode}.${key}: ${value} is a role or a colour in colors/tokens.json`)
+    if (!roles.includes(value) && !(/^#[0-9a-f]{6}$/.test(value) && palette.includes(value))) fail(`ansi.${mode}.${key}: ${value} is a role or a colour in brand/colors/tokens.json`)
   }
 }
 
@@ -69,4 +69,4 @@ if (errors.length) {
   for (const message of errors) console.error(message)
   process.exit(1)
 }
-console.log('style/tokens.json follows its sources')
+console.log('brand/style/tokens.json follows its sources')
