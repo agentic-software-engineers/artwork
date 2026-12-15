@@ -8,7 +8,7 @@
 | [`icons/icon-192.png`](icons/icon-192.png) | 192 px | Web app manifest |
 | [`icons/icon-512.png`](icons/icon-512.png) | 512 px | Web app manifest |
 | [`icons/apple-icon.png`](icons/apple-icon.png) | 180 px | iOS home screen, on Harbor Night |
-| `social-preview.png` | — | — |
+| [`social-preview.png`](social-preview.png) | 1280 × 640 px | GitHub social preview |
 
 ## Mark
 
@@ -39,6 +39,6 @@
 
 <table>
     <tr>
-        <td>—</td>
+        <td><a href="social-preview.png"><img src="social-preview.png" alt="mosaic social preview" width="100%"></a></td>
     </tr>
 </table>
