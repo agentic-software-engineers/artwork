@@ -381,6 +381,19 @@ The badge marks a project built by agents and harnessed by ASE. It spans the ful
 | [`website/icons/icon-192.png`](website/icons/icon-192.png), [`icon-512.png`](website/icons/icon-512.png) | 192, 512 px | Web app manifest |
 | [`website/icons/apple-icon.png`](website/icons/apple-icon.png) | 180 px | iOS home screen, on Harbor Night |
 
+## Icons
+
+The ASE icon set, line icons on a 16 px grid, with the rules for drawing new ones. See [`icons/`](icons).
+
+<p>
+  <img src="icons/tide/home.svg" width="32" alt="home">
+  <img src="icons/tide/search.svg" width="32" alt="search">
+  <img src="icons/tide/terminal.svg" width="32" alt="terminal">
+  <img src="icons/tide/package.svg" width="32" alt="package">
+  <img src="icons/tide/shield.svg" width="32" alt="shield">
+  <img src="icons/tide/settings.svg" width="32" alt="settings">
+</p>
+
 ## Colours
 
 The shared colours, kept for code in [`colors/tokens.css`](colors/tokens.css) and [`colors/tokens.json`](colors/tokens.json).
