@@ -32,12 +32,17 @@ const COLOR = { ground: dark.canvas.value, name: dark.ink.value, tagline: dark.m
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 const round = (n) => Number(n.toFixed(2))
 
-// an SVG file placed as a nested viewport, so its own viewBox and ids stay intact
-function nest(path, x, y, height) {
+// an SVG file placed as a nested viewport with its own viewBox, its ids prefixed by scope so two files never share one
+function nest(path, scope, x, y, height) {
   const svg = readFileSync(path, 'utf8')
   const [, vx, vy, vw, vh] = svg.match(/viewBox="([-\d.]+) ([-\d.]+) ([\d.]+) ([\d.]+)"/).map(Number)
-  const body = svg.slice(svg.indexOf('>', svg.indexOf('<svg')) + 1, svg.lastIndexOf('</svg>'))
-  return `<svg x="${round(x)}" y="${round(y)}" width="${round((height * vw) / vh)}" height="${height}" viewBox="${vx} ${vy} ${vw} ${vh}">${body}</svg>`
+  const body = svg
+    .slice(svg.indexOf('>', svg.indexOf('<svg')) + 1, svg.lastIndexOf('</svg>'))
+    .replace(/\bid="([^"]+)"/g, `id="${scope}-$1"`)
+    .replace(/url\(#([^)]+)\)/g, `url(#${scope}-$1)`)
+    .replace(/href="#([^"]+)"/g, `href="#${scope}-$1"`)
+  const width = (height * vw) / vh
+  return { svg: `<svg x="${round(x)}" y="${round(y)}" width="${round(width)}" height="${height}" viewBox="${vx} ${vy} ${vw} ${vh}">${body}</svg>`, box: [x, y, width, height] }
 }
 
 const render = (svg) => new Resvg(svg, { font: { fontFiles: FONTS, loadSystemFonts: false, defaultFontFamily: 'Geist' } })
@@ -60,21 +65,33 @@ function preview({ dir, name, tagline }) {
   const ink = bbox(block)
   const centre = (H - SIGNATURE.bottom - SIGNATURE.height) / 2
   const signatureTop = H - SIGNATURE.bottom - SIGNATURE.height
-  return (
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">` +
-    `<rect width="${W}" height="${H}" fill="${COLOR.ground}"/>` +
-    nest(`${dir}/logo/mark/color.svg`, MARGIN, centre - MARK / 2, MARK) +
-    `<g transform="translate(${round(textLeft - ink.x)} ${round(centre - ink.y - ink.height / 2)})">${block}</g>` +
-    nest('ase/logo/lockup/dark.svg', MARGIN, signatureTop, SIGNATURE.height) +
-    '</svg>'
-  )
+  const parts = [nest(`${dir}/logo/mark/color.svg`, 'mark', MARGIN, centre - MARK / 2, MARK), nest('ase/logo/lockup/dark.svg', 'lockup', MARGIN, signatureTop, SIGNATURE.height)]
+  const page = (body) => `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="${COLOR.ground}"/>${body}</svg>`
+  const words = `<g transform="translate(${round(textLeft - ink.x)} ${round(centre - ink.y - ink.height / 2)})">${block}</g>`
+  return { svg: page(parts[0].svg + words + parts[1].svg), alone: parts.map((part) => ({ svg: page(part.svg), box: part.box })) }
+}
+
+// the pixels of a region match those of the file drawn alone in the same place, so nothing in the preview restyles a mark or the lockup
+function same(pixels, alone, [x, y, w, h]) {
+  const reference = render(alone).render().pixels
+  for (let row = Math.floor(y); row < Math.ceil(y + h); row++) {
+    const start = (row * W + Math.floor(x)) * 4
+    const end = (row * W + Math.ceil(x + w)) * 4
+    if (!pixels.subarray(start, end).equals(reference.subarray(start, end))) return false
+  }
+  return true
 }
 
 const command = process.argv[2]
 const errors = []
 for (const repo of REPOS) {
   const path = `${repo.dir}/social-preview.png`
-  const png = render(preview(repo)).render().asPng()
+  const { svg, alone } = preview(repo)
+  const image = render(svg).render()
+  const png = image.asPng()
+  for (const [i, part] of alone.entries()) {
+    if (!same(image.pixels, part.svg, part.box)) errors.push(`${path} draws its ${i ? 'ASE lockup' : 'mark'} exactly as the file alone`)
+  }
   if (png.length >= LIMIT) errors.push(`${path} stays under 1 MB, it is ${png.length} bytes`)
   if (command === 'build') writeFileSync(path, png)
   else if (command === 'check' && (!existsSync(path) || !png.equals(readFileSync(path)))) errors.push(`${path} matches the build, run node .github/tools/social.mjs build`)
