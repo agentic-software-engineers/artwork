@@ -24,9 +24,9 @@ const GAP = 64 // between mark and text
 const SIGNATURE = { height: 36, bottom: 64 } // the ASE lockup, bottom left
 const NAME = { size: 112, weight: 600, min: 56 }
 const TAG = { size: 34, weight: 400, min: 20, space: 48 }
-const FONTS = ['fonts/geist-1.10.0/Geist-SemiBold.ttf', 'fonts/geist-1.10.0/Geist-Regular.ttf']
+const FONTS = ['brand/fonts/geist-1.10.0/Geist-SemiBold.ttf', 'brand/fonts/geist-1.10.0/Geist-Regular.ttf']
 
-const dark = JSON.parse(readFileSync('style/tokens.json', 'utf8')).modes.dark
+const dark = JSON.parse(readFileSync('brand/style/tokens.json', 'utf8')).modes.dark
 const COLOR = { ground: dark.canvas.value, name: dark.ink.value, tagline: dark.muted.value }
 
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
@@ -65,7 +65,7 @@ function preview({ dir, name, tagline }) {
   const ink = bbox(block)
   const centre = (H - SIGNATURE.bottom - SIGNATURE.height) / 2
   const signatureTop = H - SIGNATURE.bottom - SIGNATURE.height
-  const parts = [nest(`${dir}/logo/mark/color.svg`, 'mark', MARGIN, centre - MARK / 2, MARK), nest('ase/logo/lockup/dark.svg', 'lockup', MARGIN, signatureTop, SIGNATURE.height)]
+  const parts = [nest(`products/${dir}/logo/mark/color.svg`, 'mark', MARGIN, centre - MARK / 2, MARK), nest('brand/ase/logo/lockup/dark.svg', 'lockup', MARGIN, signatureTop, SIGNATURE.height)]
   const page = (body) => `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="${COLOR.ground}"/>${body}</svg>`
   const words = `<g transform="translate(${round(textLeft - ink.x)} ${round(centre - ink.y - ink.height / 2)})">${block}</g>`
   return { svg: page(parts[0].svg + words + parts[1].svg), alone: parts.map((part) => ({ svg: page(part.svg), box: part.box })) }
@@ -85,7 +85,7 @@ function same(pixels, alone, [x, y, w, h]) {
 const command = process.argv[2]
 const errors = []
 for (const repo of REPOS) {
-  const path = `${repo.dir}/social-preview.png`
+  const path = `products/${repo.dir}/social-preview.png`
   const { svg, alone } = preview(repo)
   const image = render(svg).render()
   const png = image.asPng()

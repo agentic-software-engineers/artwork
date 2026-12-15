@@ -2,9 +2,9 @@
 // usage: node .github/tools/logo.mjs build | check
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs'
 
-const BADGES = ['ase/badge/light.svg', 'ase/badge/dark.svg']
-const MARK = 'ase/logo/mark/color.svg'
-const INK = { light: '#0d0f0f', dark: '#f5fafa' } // Harbor Night and Foam from colors/tokens.json
+const BADGES = ['brand/ase/badge/light.svg', 'brand/ase/badge/dark.svg']
+const MARK = 'brand/ase/logo/mark/color.svg'
+const INK = { light: '#0d0f0f', dark: '#f5fafa' } // Harbor Night and Foam from brand/colors/tokens.json
 const errors = []
 
 const round = (n) => Number(n.toFixed(3))
@@ -59,12 +59,12 @@ function lockup(mode) {
   )
 }
 
-const built = { 'ase/logo/lockup/light.svg': lockup('light'), 'ase/logo/lockup/dark.svg': lockup('dark') }
+const built = { 'brand/ase/logo/lockup/light.svg': lockup('light'), 'brand/ase/logo/lockup/dark.svg': lockup('dark') }
 const command = process.argv[2]
 if (command === 'build' && !errors.length) {
-  mkdirSync('ase/logo/lockup', { recursive: true })
+  mkdirSync('brand/ase/logo/lockup', { recursive: true })
   for (const [path, content] of Object.entries(built)) writeFileSync(path, content)
-  console.log('ase/logo/lockup written from the badge')
+  console.log('brand/ase/logo/lockup written from the badge')
 } else if (command === 'check') {
   for (const [path, content] of Object.entries(built)) {
     if (!existsSync(path) || readFileSync(path, 'utf8') !== content) errors.push(`${path} matches the badge, run node .github/tools/logo.mjs build`)
