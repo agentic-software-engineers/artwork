@@ -236,7 +236,7 @@ function table(list) {
   const rows = ["| " + Array(per).fill("Icon | Name").join(" | ") + " |", "|" + " --- |".repeat(2 * per)]
   for (let i = 0; i < list.length; i += per) {
     const cells = Array.from({ length: per }, (_, k) => list[i + k])
-    rows.push("| " + cells.map((n) => (n ? `<img src="tide/${n}.svg" width="24" alt="${n}"> | \`${n}\`` : " | ")).join(" | ") + " |")
+    rows.push("| " + cells.map((n) => (n ? `<img src="tide/${n}.svg" width="${T.canvas}" alt="${n}"> | \`${n}\`` : " | ")).join(" | ") + " |")
   }
   return text.replace(/<!-- icons:start -->[\s\S]*<!-- icons:end -->/, ["<!-- icons:start -->", "", ...rows, "", "<!-- icons:end -->"].join("\n"))
 }
@@ -288,17 +288,15 @@ function roundedPolygon(points, r) {
 function review(out, compare, only) {
   const list = names().filter((n) => !only.length || only.includes(n))
   const inline = (file) => readFileSync(file, "utf8").replace(/<svg[^>]*>/, (tag) => tag.replace(/\s(width|height)="[^"]*"/g, "").replace("<svg", '<svg class="i"'))
-  const header = `<div class="row head"><span>icon</span><span>16 px</span><span>20 px</span><span>24 px</span><span>button</span><span>navigation</span><span>ours${compare ? " · reference" : ""}, 48 px</span></div>`
+  const header = `<div class="row head"><span>icon</span><span>${T.canvas} px</span><span>button</span><span>navigation</span><span>ours${compare ? " · reference" : ""}, 48 px</span></div>`
   const theme = () => header + list.map((n) => {
     const ours = inline(join(LINE, `${n}.svg`))
     const theirs = compare && existsSync(join(compare, `${n}.svg`)) ? inline(join(compare, `${n}.svg`)) : ""
     const sized = (s, px) => s.replace('class="i"', `class="i" style="width:${px}px;height:${px}px"`)
     return `<div class="row"><code>${n}</code>
-      <p class="t16">${sized(ours, 16)}Body text, 16 px</p>
-      <p class="t20">${sized(ours, 20)}Body text, 20 px</p>
-      <p class="t24">${sized(ours, 24)}Body text, 24 px</p>
-      <button>${sized(ours, 16)}Action</button>
-      <a class="nav">${sized(ours, 16)}Navigate</a>
+      <p class="t16">${sized(ours, T.canvas)}Body text, ${T.canvas} px</p>
+      <button>${sized(ours, T.canvas)}Action</button>
+      <a class="nav">${sized(ours, T.canvas)}Navigate</a>
       <span class="big">${sized(ours, 48)}${theirs ? sized(theirs, 48) : ""}</span></div>`
   }).join("\n")
   const html = `<!doctype html><meta charset="utf-8"><title>Icon review</title>
@@ -306,10 +304,10 @@ function review(out, compare, only) {
   body { margin: 0; display: flex; font-family: system-ui, sans-serif; }
   section { flex: 1; padding: 16px 20px; }
   .light { background: #F5FAFA; color: #0D0F0F; } .dark { background: #0D0F0F; color: #F5FAFA; }
-  .row { display: grid; grid-template-columns: 100px 160px 195px 230px 110px 125px 120px; align-items: center; gap: 14px; height: 60px; border-bottom: 1px solid #8884; white-space: nowrap; }
+  .row { display: grid; grid-template-columns: 100px 160px 110px 125px 120px; align-items: center; gap: 14px; height: 60px; border-bottom: 1px solid #8884; white-space: nowrap; }
   .head { height: 28px; font-size: 12px; opacity: .6; }
   .row p { margin: 0; display: flex; align-items: center; gap: .35em; }
-  .t16 { font-size: 16px; } .t20 { font-size: 20px; } .t24 { font-size: 24px; }
+  .t16 { font-size: 16px; }
   code { font-size: 12px; opacity: .7; }
   button { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 14px; padding: 6px 12px; border-radius: 8px; border: 1px solid #8886; background: transparent; color: inherit; }
   .nav { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; padding: 6px 10px; border-radius: 6px; background: #27BBE522; }
