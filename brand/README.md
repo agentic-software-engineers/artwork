@@ -122,7 +122,7 @@
 
 | File | Holds |
 | --- | --- |
-| [`tokens.json`](style/tokens.json) | Fonts, type scale, grid, strokes, radii, light and dark colour roles, element kinds with their icons, tags, lines, ANSI colours |
+| [`tokens.json`](style/tokens.json) | Fonts, type scale, grid, strokes, radii, light and dark colour roles, element kinds with their icons, tags, lines, ANSI colours, window frame |
 
 ### Tools
 

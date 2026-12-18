@@ -65,6 +65,26 @@ for (const [mode, map] of Object.entries(T.ansi)) {
   }
 }
 
+// the window frame takes roles, stroke widths, fonts and depth from the groups above, its own lights as hex values
+const W = T.window
+const role = (path, value) => { if (!roles.includes(value)) fail(`window.${path}: ${value} is one of ${roles.join(', ')}`) }
+for (const [path, value] of [['bar.height', W.bar.height], ['bar.padding', W.bar.padding], ['lights.size', W.lights.size], ['lights.gap', W.lights.gap], ['title.size', W.title.size], ['radius', W.radius]]) {
+  if (!(Number.isInteger(value) && value > 0)) fail(`window.${path}: ${value} is a whole number above 0`)
+}
+for (const [path, value] of [['bar.fill', W.bar.fill], ['bar.rule', W.bar.rule], ['title.color', W.title.color], ['border', W.border], ['body.fill', W.body.fill], ['shadow.light', W.shadow.light], ['shadow.dark', W.shadow.dark]]) role(path, value)
+if (!T.stroke[W.stroke]) fail(`window.stroke: ${W.stroke} is one of ${Object.keys(T.stroke).join(', ')}`)
+if (!T.fonts[W.title.font]) fail(`window.title.font: ${W.title.font} is one of ${Object.keys(T.fonts).join(', ')}`)
+if (W.bar.height < W.lights.size + 2 * W.bar.padding) fail('window.bar.height holds the lights between its padding')
+const lights = ['close', 'minimize', 'zoom', 'closeRing', 'minimizeRing', 'zoomRing']
+for (const mode of Object.keys(T.modes)) {
+  if (Object.keys(W.lights[mode] ?? {}).join() !== lights.join()) fail(`window.lights.${mode} names ${lights.join(', ')}`)
+  for (const [key, value] of Object.entries(W.lights[mode] ?? {})) if (!/^#[0-9a-f]{6}$/.test(value)) fail(`window.lights.${mode}.${key}: ${value} is a lowercase #rrggbb value`)
+}
+for (const [i, { y, blur, depth }] of W.shadow.layers.entries()) {
+  if (![y, blur, depth].every((n) => Number.isInteger(n) && n >= 0)) fail(`window.shadow.layers.${i} gives y, blur and depth as whole numbers`)
+  if (T.depth.base + depth * T.depth.step > 1) fail(`window.shadow.layers.${i}: depth ${depth} keeps the opacity at 1 or below`)
+}
+
 if (errors.length) {
   for (const message of errors) console.error(message)
   process.exit(1)
