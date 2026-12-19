@@ -15,6 +15,10 @@
   <b>Draw the mark. Push the code. Get the brand.</b>
 </p>
 
+<p align="center">
+  <a href="https://github.com/agentic-software-engineers/artwork/blob/main/LICENSE"><img src="https://img.shields.io/github/license/agentic-software-engineers/artwork" alt="license"></a>
+</p>
+
 <!-- projects:start -->
 
 | Icon | Project | Folder |
