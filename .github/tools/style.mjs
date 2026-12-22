@@ -1,4 +1,4 @@
-// Holds brand/style/tokens.json to its sources: every colour comes from a cited file, every reference resolves and text reaches 4.5:1.
+// Holds brand/style/tokens.json to its sources: every colour comes from a cited file, every fallback face holds its range, every reference resolves and text reaches 4.5:1.
 import { existsSync, readFileSync } from 'node:fs'
 
 const T = JSON.parse(readFileSync('brand/style/tokens.json', 'utf8'))
@@ -17,6 +17,54 @@ const contrast = (a, b) => {
 
 for (const [role, font] of Object.entries(T.fonts)) {
   for (const file of [font.file, font.license]) if (!existsSync(file)) fail(`fonts.${role}: ${file} is missing`)
+}
+
+// the code points a TrueType font maps, read from its cmap's format 4 or format 12 subtable
+const codePoints = (file) => {
+  const b = readFileSync(file)
+  const tables = b.readUInt16BE(4)
+  let cmap = 0
+  for (let i = 0; i < tables; i++) if (b.toString('latin1', 12 + i * 16, 16 + i * 16) === 'cmap') cmap = b.readUInt32BE(20 + i * 16)
+  const points = new Set()
+  for (let i = 0; i < b.readUInt16BE(cmap + 2); i++) {
+    const at = cmap + b.readUInt32BE(cmap + 8 + i * 8)
+    if (b.readUInt16BE(at) === 12) {
+      for (let g = 0; g < b.readUInt32BE(at + 12); g++) {
+        for (let c = b.readUInt32BE(at + 16 + g * 12); c <= b.readUInt32BE(at + 20 + g * 12); c++) points.add(c)
+      }
+    } else if (b.readUInt16BE(at) === 4) {
+      const n = b.readUInt16BE(at + 6) / 2
+      const ends = at + 14, starts = ends + n * 2 + 2, deltas = starts + n * 2, offsets = deltas + n * 2
+      for (let s = 0; s < n; s++) {
+        for (let c = b.readUInt16BE(starts + s * 2); c <= b.readUInt16BE(ends + s * 2) && c !== 0xffff; c++) {
+          const offset = b.readUInt16BE(offsets + s * 2)
+          const glyph = offset ? b.readUInt16BE(offsets + s * 2 + offset + (c - b.readUInt16BE(starts + s * 2)) * 2) : (c + b.readInt16BE(deltas + s * 2)) & 0xffff
+          if (glyph) points.add(c)
+        }
+      }
+    }
+  }
+  return points
+}
+
+// every fallback face has a fixed weight and holds every code point of its CSS unicode-range
+for (const [role, faces] of Object.entries(T.fallbacks)) {
+  if (!T.fonts[role]) fail(`fallbacks.${role}: ${role} is one of ${Object.keys(T.fonts).join(', ')}`)
+  for (const face of faces) {
+    const name = `fallbacks.${role}: ${face.family} ${face.weight}`
+    if (![400, 700].includes(face.weight)) fail(`${name}: the weight is 400 or 700`)
+    if (!/^U\+[0-9A-F]{4,6}(-[0-9A-F]{4,6})?(, U\+[0-9A-F]{4,6}(-[0-9A-F]{4,6})?)*$/.test(face.unicodeRange)) fail(`${name}: ${face.unicodeRange} is a CSS unicode-range`)
+    const missing = [face.file, face.license].filter((file) => !existsSync(file))
+    if (missing.length) {
+      fail(`${name}: ${missing.join(', ')} is missing`)
+      continue
+    }
+    const points = codePoints(face.file)
+    for (const part of face.unicodeRange.split(', ')) {
+      const [from, to = from] = part.slice(2).split('-').map((hex) => parseInt(hex, 16))
+      for (let c = from; c <= to; c++) if (!points.has(c)) fail(`${name}: ${face.file} holds U+${c.toString(16).toUpperCase()}`)
+    }
+  }
 }
 
 const roles = Object.keys(T.modes.light)

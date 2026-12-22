@@ -110,6 +110,15 @@
 | Geist | [`Geist-Variable.ttf`](fonts/geist-1.10.0/Geist-Variable.ttf), [`Geist-Regular.ttf`](fonts/geist-1.10.0/Geist-Regular.ttf), [`Geist-SemiBold.ttf`](fonts/geist-1.10.0/Geist-SemiBold.ttf) | [vercel/geist-font](https://github.com/vercel/geist-font) 1.10.0 | [SIL Open Font License](fonts/geist-1.10.0/OFL.txt) |
 | Geist Mono | [`GeistMono-Variable.ttf`](fonts/geist-1.10.0/GeistMono-Variable.ttf) | [vercel/geist-font](https://github.com/vercel/geist-font) 1.10.0 | [SIL Open Font License](fonts/geist-1.10.0/OFL.txt) |
 
+### Mono fallbacks
+
+These faces draw the terminal glyphs beyond Geist Mono, each cut to the range [`tokens.json`](style/tokens.json) names for it.
+
+| Font | Draws | Files | Source | License |
+| --- | --- | --- | --- | --- |
+| Cascadia Mono | Braille, the spinner's dots | [`CascadiaMono-Regular.ttf`](fonts/cascadia-2407.24/CascadiaMono-Regular.ttf), [`CascadiaMono-Bold.ttf`](fonts/cascadia-2407.24/CascadiaMono-Bold.ttf) | [microsoft/cascadia-code](https://github.com/microsoft/cascadia-code) 2407.24 | [SIL Open Font License](fonts/cascadia-2407.24/OFL.txt) |
+| DejaVu Sans Mono | ⌕ ▸ ✓ ✗ ❯ | [`DejaVuSansMono.ttf`](fonts/dejavu-2.37/DejaVuSansMono.ttf), [`DejaVuSansMono-Bold.ttf`](fonts/dejavu-2.37/DejaVuSansMono-Bold.ttf) | [dejavu-fonts/dejavu-fonts](https://github.com/dejavu-fonts/dejavu-fonts) 2.37 | [DejaVu Fonts License](fonts/dejavu-2.37/LICENSE) |
+
 ## Icons
 
 | Folder | Holds |
@@ -122,7 +131,7 @@
 
 | File | Holds |
 | --- | --- |
-| [`tokens.json`](style/tokens.json) | Fonts, type scale, grid, strokes, radii, light and dark colour roles, element kinds with their icons, tags, lines, ANSI colours, window frame |
+| [`tokens.json`](style/tokens.json) | Fonts and their mono fallbacks, type scale, grid, strokes, radii, light and dark colour roles, element kinds with their icons, tags, lines, ANSI colours, window frame |
 
 ### Tools
 
