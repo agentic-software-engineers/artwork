@@ -113,13 +113,17 @@ const FILES = [
   ['icons/icon-192.png', '192 px', 'Web app manifest'],
   ['icons/icon-512.png', '512 px', 'Web app manifest'],
   ['icons/apple-icon.png', '180 px', 'iOS home screen, on Harbor Night'],
-  ['social-preview.png', '1280 × 640 px', 'GitHub social preview'],
 ]
+// the social preview, which a project carries when it is a public repository listed in REPOS
+const CARD = ['social-preview.png', '1280 × 640 px', 'GitHub social preview']
+const CARDED = new Set(REPOS.map((repo) => repo.dir))
 
-// a project's README: Files, Mark and Social preview, in that order, a missing file shown as a dash
+// a project's README: Files, Mark and, for a project with a card, Social preview, in that order, a missing file shown
+// as a dash
 function readme(dir) {
   const has = (file) => existsSync(`projects/${dir}/${file}`)
-  const files = FILES.map(([file, size, use]) => (has(file) ? `| [\`${file}\`](${file}) | ${size} | ${use} |` : `| \`${file}\` | — | — |`))
+  const card = CARDED.has(dir)
+  const files = (card ? [...FILES, CARD] : FILES).map(([file, size, use]) => (has(file) ? `| [\`${file}\`](${file}) | ${size} | ${use} |` : `| \`${file}\` | — | — |`))
   const cell = (file) => `        <td><a href="${file}"><img src="${file}" width="90"></a></td>`
   const mark = ['color', 'white', 'black'].flatMap((tone) => ['    <tr>', `        <th>${tone}</th>`, cell(`logo/mark/${tone}.png`), cell(`logo/mark/${tone}.svg`), '    </tr>'])
   const preview = has('social-preview.png')
@@ -129,7 +133,7 @@ function readme(dir) {
     `# ${title(dir)}`, '',
     '## Files', '', '| File | Size | Use |', '| --- | --- | --- |', ...files, '',
     '## Mark', '', '<table>', '    <tr>', '        <th></th>', '        <th>PNG</th>', '        <th>SVG</th>', '    </tr>', ...mark, '</table>', '',
-    '## Social preview', '', '<table>', '    <tr>', preview, '    </tr>', '</table>', '',
+    ...(card ? ['## Social preview', '', '<table>', '    <tr>', preview, '    </tr>', '</table>', ''] : []),
   ].join('\n')
 }
 
@@ -140,6 +144,12 @@ function table(text) {
     .map((dir) => row(`projects/${dir}/logo/mark/color.svg`, title(dir), `projects/${dir}`))
   const lines = ['| Icon | Project | Folder |', '| --- | --- | --- |', row('brand/ase/logo/mark/color.svg', 'Agentic Software Engineers', 'brand'), ...rows]
   return text.replace(/<!-- projects:start -->[\s\S]*<!-- projects:end -->/, ['<!-- projects:start -->', '', ...lines, '', '<!-- projects:end -->'].join('\n'))
+}
+
+// Hold a project without a card to no social preview file
+for (const dir of PROJECTS.filter((dir) => !CARDED.has(dir))) {
+  // Name a preview file that a project without a card still holds
+  if (existsSync(`projects/${dir}/social-preview.png`)) errors.push(`projects/${dir}/social-preview.png belongs to a project listed in REPOS`)
 }
 
 const pages = Object.fromEntries(PROJECTS.map((dir) => [`projects/${dir}/README.md`, readme(dir)]))

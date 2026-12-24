@@ -8,7 +8,6 @@
 | [`icons/icon-192.png`](icons/icon-192.png) | 192 px | Web app manifest |
 | [`icons/icon-512.png`](icons/icon-512.png) | 512 px | Web app manifest |
 | [`icons/apple-icon.png`](icons/apple-icon.png) | 180 px | iOS home screen, on Harbor Night |
-| `social-preview.png` | — | — |
 
 ## Mark
 
@@ -32,13 +31,5 @@
         <th>black</th>
         <td><a href="logo/mark/black.png"><img src="logo/mark/black.png" width="90"></a></td>
         <td><a href="logo/mark/black.svg"><img src="logo/mark/black.svg" width="90"></a></td>
-    </tr>
-</table>
-
-## Social preview
-
-<table>
-    <tr>
-        <td>—</td>
     </tr>
 </table>
