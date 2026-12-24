@@ -19,5 +19,5 @@ jobs:
         with:
           node-version: 26.15.1
 
-      # confirm the lockup draws the same mark and lettering as the badge
+      # confirm the lockup draws the same mark and lettering as the badge, and the braille lettering its grid
       - run: node .github/tools/logo.mjs check

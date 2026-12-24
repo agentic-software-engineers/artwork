@@ -44,6 +44,15 @@
     </tr>
 </table>
 
+### Lettering
+
+The "ASE" lettering in three rows of braille, for terminal headers, built from its dot grid.
+
+| File | Size | Use |
+| --- | --- | --- |
+| [`logo/lettering/grid.txt`](ase/logo/lettering/grid.txt) | 40 × 12 dots | Source, `#` a dot and `.` a gap |
+| [`logo/lettering/braille.txt`](ase/logo/lettering/braille.txt) | 20 × 3 cells | Terminal headers |
+
 ### Badge
 
 <table>
@@ -78,7 +87,7 @@
 
 | Command | Does |
 | --- | --- |
-| `node .github/tools/logo.mjs build` | Draws the lockup from the badge |
+| `node .github/tools/logo.mjs build` | Draws the lockup from the badge and the braille lettering from its grid |
 | `node .github/tools/social.mjs build` | Draws every project's social preview from its mark, the lockup and the style tokens |
 
 ## Colours
