@@ -7,12 +7,13 @@ import { Resvg } from '@resvg/resvg-js'
 // every project is titled by its folder name, with .github for the folder github, in its README and its preview
 const title = (dir) => (dir === 'github' ? '.github' : dir)
 
-// each repository by its folder here, with the tagline of its README
+// each repository by its folder here, with the tagline of its README, and private when it carries no social preview
 const REPOS = [
   { dir: 'artwork', tagline: 'Draw the mark. Push the code. Get the brand.' },
   { dir: 'devcontainer-features', tagline: 'Pick the tool. Add one line. Get the environment.' },
   { dir: 'elements', tagline: 'Pick the component. Build the view. Get the look.' },
   { dir: 'github', tagline: 'Change it here. Check it everywhere. Stay aligned.' },
+  { dir: 'infra', tagline: 'Declare the platform. Push the code. Get the stack.', private: true },
   { dir: 'mosaic', tagline: 'Write the issue. Run the agents. Get the pull request.' },
   { dir: 'mosaic-laravel-php-kits', tagline: 'Pick the kit. Write the issue. Get the app.' },
   { dir: 'o3s', tagline: 'Open the projects. Run the agents. Stay locked down.' },
@@ -91,7 +92,9 @@ function same(pixels, alone, [x, y, w, h]) {
 
 const command = process.argv[2]
 const errors = []
-for (const repo of REPOS) {
+// the cards of the public repositories
+const CARDED = REPOS.filter((repo) => !repo.private)
+for (const repo of CARDED) {
   const path = `projects/${repo.dir}/social-preview.png`
   const { svg, alone } = preview(repo)
   const image = render(svg).render()
@@ -114,15 +117,15 @@ const FILES = [
   ['icons/icon-512.png', '512 px', 'Web app manifest'],
   ['icons/apple-icon.png', '180 px', 'iOS home screen, on Harbor Night'],
 ]
-// the social preview, which a project carries when it is a public repository listed in REPOS
+// the social preview, which a project carries when it is a public repository
 const CARD = ['social-preview.png', '1280 × 640 px', 'GitHub social preview']
-const CARDED = new Set(REPOS.map((repo) => repo.dir))
+const PUBLIC = new Set(CARDED.map((repo) => repo.dir))
 
 // a project's README: Files, Mark and, for a project with a card, Social preview, in that order, a missing file shown
 // as a dash
 function readme(dir) {
   const has = (file) => existsSync(`projects/${dir}/${file}`)
-  const card = CARDED.has(dir)
+  const card = PUBLIC.has(dir)
   const files = (card ? [...FILES, CARD] : FILES).map(([file, size, use]) => (has(file) ? `| [\`${file}\`](${file}) | ${size} | ${use} |` : `| \`${file}\` | — | — |`))
   const cell = (file) => `        <td><a href="${file}"><img src="${file}" width="90"></a></td>`
   const mark = ['color', 'white', 'black'].flatMap((tone) => ['    <tr>', `        <th>${tone}</th>`, cell(`logo/mark/${tone}.png`), cell(`logo/mark/${tone}.svg`), '    </tr>'])
@@ -147,9 +150,9 @@ function table(text) {
 }
 
 // Hold a project without a card to no social preview file
-for (const dir of PROJECTS.filter((dir) => !CARDED.has(dir))) {
+for (const dir of PROJECTS.filter((dir) => !PUBLIC.has(dir))) {
   // Name a preview file that a project without a card still holds
-  if (existsSync(`projects/${dir}/social-preview.png`)) errors.push(`projects/${dir}/social-preview.png belongs to a project listed in REPOS`)
+  if (existsSync(`projects/${dir}/social-preview.png`)) errors.push(`projects/${dir}/social-preview.png belongs to a public repository`)
 }
 
 const pages = Object.fromEntries(PROJECTS.map((dir) => [`projects/${dir}/README.md`, readme(dir)]))
@@ -163,4 +166,4 @@ if (errors.length) {
   for (const message of new Set(errors)) console.error(message)
   process.exit(1)
 }
-console.log(`${REPOS.length} social previews and ${PROJECTS.length} project READMEs ${command === 'build' ? 'written' : 'match the build'}`)
+console.log(`${CARDED.length} social previews and ${PROJECTS.length} project READMEs ${command === 'build' ? 'written' : 'match the build'}`)
