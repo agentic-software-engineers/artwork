@@ -1,4 +1,5 @@
-// Builds the ASE lockup, the mark beside the "ASE" lettering, from the badge, so both always share one drawing.
+// Builds the ASE lockup, the mark beside the "ASE" lettering, from the badge, so both always share one drawing, and the
+// lettering in braille from its dot grid.
 // usage: node .github/tools/logo.mjs build | check
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs'
 
@@ -59,15 +60,51 @@ function lockup(mode) {
   )
 }
 
-const built = { 'brand/ase/logo/lockup/light.svg': lockup('light'), 'brand/ase/logo/lockup/dark.svg': lockup('dark') }
+// the lettering in braille: each cell reads two columns and four rows of the grid, a set dot lighting its braille dot
+const GRID = 'brand/ase/logo/lettering/grid.txt'
+const DOTS = [[0x01, 0x08], [0x02, 0x10], [0x04, 0x20], [0x40, 0x80]]
+function braille(text) {
+  const rows = text.replace(/\n$/, '').split('\n')
+  // Hold the grid to whole braille cells of dots and gaps
+  if (rows.length % 4 || rows.some((r) => r.length !== rows[0].length || r.length % 2 || /[^#.]/.test(r))) {
+    errors.push(`${GRID} holds rows of '#' and '.', as many as whole braille cells take, all as wide as the first`)
+    return ''
+  }
+  const lines = []
+  // Read the grid one braille row at a time
+  for (let top = 0; top < rows.length; top += 4) {
+    let line = ''
+    // Light each cell's dots from its two columns and four rows
+    for (let left = 0; left < rows[0].length; left += 2) {
+      let bits = 0
+      // Visit the cell's four rows
+      for (const [y, row] of DOTS.entries()) {
+        // Light the braille dot of each set dot in the row's two columns
+        for (const [x, bit] of row.entries()) {
+          // Take a set dot
+          if (rows[top + y][left + x] === '#') bits |= bit
+        }
+      }
+      line += bits ? String.fromCodePoint(0x2800 + bits) : ' '
+    }
+    lines.push(line.trimEnd())
+  }
+  return lines.join('\n') + '\n'
+}
+
+const built = {
+  'brand/ase/logo/lockup/light.svg': lockup('light'),
+  'brand/ase/logo/lockup/dark.svg': lockup('dark'),
+  'brand/ase/logo/lettering/braille.txt': braille(readFileSync(GRID, 'utf8')),
+}
 const command = process.argv[2]
 if (command === 'build' && !errors.length) {
   mkdirSync('brand/ase/logo/lockup', { recursive: true })
   for (const [path, content] of Object.entries(built)) writeFileSync(path, content)
-  console.log('brand/ase/logo/lockup written from the badge')
+  console.log('brand/ase/logo/lockup written from the badge, brand/ase/logo/lettering/braille.txt from its grid')
 } else if (command === 'check') {
   for (const [path, content] of Object.entries(built)) {
-    if (!existsSync(path) || readFileSync(path, 'utf8') !== content) errors.push(`${path} matches the badge, run node .github/tools/logo.mjs build`)
+    if (!existsSync(path) || readFileSync(path, 'utf8') !== content) errors.push(`${path} matches its source, run node .github/tools/logo.mjs build`)
   }
 } else if (command !== 'build') {
   errors.push('usage: node .github/tools/logo.mjs build | check')
@@ -76,4 +113,4 @@ if (errors.length) {
   for (const message of errors) console.error(message)
   process.exit(1)
 }
-if (command === 'check') console.log('the lockup draws the badge\'s mark and lettering')
+if (command === 'check') console.log('the lockup draws the badge\'s mark and lettering, the braille draws the grid')
