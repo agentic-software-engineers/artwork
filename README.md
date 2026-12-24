@@ -28,6 +28,7 @@
 | <img src="projects/artwork/logo/mark/color.svg" width="40" alt=""> | artwork | [`projects/artwork/`](projects/artwork) |
 | <img src="projects/devcontainer-features/logo/mark/color.svg" width="40" alt=""> | devcontainer-features | [`projects/devcontainer-features/`](projects/devcontainer-features) |
 | <img src="projects/elements/logo/mark/color.svg" width="40" alt=""> | elements | [`projects/elements/`](projects/elements) |
+| <img src="projects/infra/logo/mark/color.svg" width="40" alt=""> | infra | [`projects/infra/`](projects/infra) |
 | <img src="projects/mosaic/logo/mark/color.svg" width="40" alt=""> | mosaic | [`projects/mosaic/`](projects/mosaic) |
 | <img src="projects/mosaic-laravel-php-kits/logo/mark/color.svg" width="40" alt=""> | mosaic-laravel-php-kits | [`projects/mosaic-laravel-php-kits/`](projects/mosaic-laravel-php-kits) |
 | <img src="projects/o3s/logo/mark/color.svg" width="40" alt=""> | o3s | [`projects/o3s/`](projects/o3s) |
