@@ -7,8 +7,9 @@ import { Resvg } from '@resvg/resvg-js'
 // every project is titled by its folder name, with .github for the folder github, in its README and its preview
 const title = (dir) => (dir === 'github' ? '.github' : dir)
 
-// each repository by its name, with the tagline of its README, and private when it carries no social preview
-const REPOS = Object.entries(JSON.parse(readFileSync('projects/taglines.json', 'utf8'))).map(([name, repo]) => ({ dir: name.replace(/^\./, ''), ...repo }))
+// each project by its folder, with its GitHub repository, the tagline of its README, and private when it carries no social
+// preview
+const REPOS = Object.entries(JSON.parse(readFileSync('projects/taglines.json', 'utf8'))).map(([dir, repo]) => ({ dir, ...repo }))
 
 // GitHub's social preview: 1280 by 640, solid ground, under 1 MB
 const W = 1280
@@ -86,7 +87,7 @@ const PROJECTS = readdirSync('projects', { withFileTypes: true }).filter((e) => 
 // every project folder with its tagline, and every tagline with its project folder
 for (const dir of new Set([...PROJECTS, ...REPOS.map((repo) => repo.dir)])) {
   // Name the side a folder or tagline is missing from
-  if (!PROJECTS.includes(dir)) errors.push(`projects/taglines.json names ${title(dir)}, which has a folder in projects`)
+  if (!PROJECTS.includes(dir)) errors.push(`projects/taglines.json names ${dir}, which has a folder in projects`)
   else if (!REPOS.some((repo) => repo.dir === dir)) errors.push(`projects/${dir} has its tagline in projects/taglines.json`)
 }
 // the cards of the public repositories that have a project folder

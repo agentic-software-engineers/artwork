@@ -1,33 +1,43 @@
 {
-  ".github": {
-    "tagline": "Change it here. Check it everywhere. Stay aligned."
-  },
   "artwork": {
+    "repository": "artwork",
     "tagline": "Draw the mark. Push the code. Get the brand."
   },
   "devcontainer-features": {
+    "repository": "devcontainer-features",
     "tagline": "Pick the tool. Add one line. Get the environment."
   },
   "elements": {
+    "repository": "elements",
     "tagline": "Pick the component. Build the view. Get the look."
   },
+  "github": {
+    "repository": ".github",
+    "tagline": "Change it here. Check it everywhere. Stay aligned."
+  },
   "infra": {
+    "repository": "infra",
     "tagline": "Declare the platform. Push the code. Get the stack.",
     "private": true
   },
   "mosaic": {
+    "repository": "mosaic",
     "tagline": "Write the issue. Run the agents. Get the pull request."
   },
   "mosaic-laravel-php-kits": {
+    "repository": "mosaic-laravel-php-kits",
     "tagline": "Pick the kit. Write the issue. Get the app."
   },
   "o3s": {
+    "repository": "o3s",
     "tagline": "Open the projects. Run the agents. Stay locked down."
   },
   "taperec": {
+    "repository": "taperec",
     "tagline": "Describe the steps. Push the code. Get the video."
   },
   "website": {
+    "repository": "agentic-software-engineers.github.io",
     "tagline": "Add the page. Push the code. Get the site."
   }
 }
