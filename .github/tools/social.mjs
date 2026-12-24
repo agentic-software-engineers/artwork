@@ -7,19 +7,8 @@ import { Resvg } from '@resvg/resvg-js'
 // every project is titled by its folder name, with .github for the folder github, in its README and its preview
 const title = (dir) => (dir === 'github' ? '.github' : dir)
 
-// each repository by its folder here, with the tagline of its README, and private when it carries no social preview
-const REPOS = [
-  { dir: 'artwork', tagline: 'Draw the mark. Push the code. Get the brand.' },
-  { dir: 'devcontainer-features', tagline: 'Pick the tool. Add one line. Get the environment.' },
-  { dir: 'elements', tagline: 'Pick the component. Build the view. Get the look.' },
-  { dir: 'github', tagline: 'Change it here. Check it everywhere. Stay aligned.' },
-  { dir: 'infra', tagline: 'Declare the platform. Push the code. Get the stack.', private: true },
-  { dir: 'mosaic', tagline: 'Write the issue. Run the agents. Get the pull request.' },
-  { dir: 'mosaic-laravel-php-kits', tagline: 'Pick the kit. Write the issue. Get the app.' },
-  { dir: 'o3s', tagline: 'Open the projects. Run the agents. Stay locked down.' },
-  { dir: 'taperec', tagline: 'Describe the steps. Push the code. Get the video.' },
-  { dir: 'website', tagline: 'Add the page. Push the code. Get the site.' },
-]
+// each repository by its name, with the tagline of its README, and private when it carries no social preview
+const REPOS = Object.entries(JSON.parse(readFileSync('projects/taglines.json', 'utf8'))).map(([name, repo]) => ({ dir: name.replace(/^\./, ''), ...repo }))
 
 // GitHub's social preview: 1280 by 640, solid ground, under 1 MB
 const W = 1280
@@ -92,8 +81,16 @@ function same(pixels, alone, [x, y, w, h]) {
 
 const command = process.argv[2]
 const errors = []
-// the cards of the public repositories
-const CARDED = REPOS.filter((repo) => !repo.private)
+// every project folder
+const PROJECTS = readdirSync('projects', { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name)
+// every project folder with its tagline, and every tagline with its project folder
+for (const dir of new Set([...PROJECTS, ...REPOS.map((repo) => repo.dir)])) {
+  // Name the side a folder or tagline is missing from
+  if (!PROJECTS.includes(dir)) errors.push(`projects/taglines.json names ${title(dir)}, which has a folder in projects`)
+  else if (!REPOS.some((repo) => repo.dir === dir)) errors.push(`projects/${dir} has its tagline in projects/taglines.json`)
+}
+// the cards of the public repositories that have a project folder
+const CARDED = REPOS.filter((repo) => !repo.private && PROJECTS.includes(repo.dir))
 for (const repo of CARDED) {
   const path = `projects/${repo.dir}/social-preview.png`
   const { svg, alone } = preview(repo)
@@ -107,8 +104,6 @@ for (const repo of CARDED) {
   else if (command === 'check' && (!existsSync(path) || !png.equals(readFileSync(path)))) errors.push(`${path} matches the build, run node .github/tools/social.mjs build`)
   else if (command !== 'build' && command !== 'check') errors.push('usage: node .github/tools/social.mjs build | check')
 }
-// every project folder
-const PROJECTS = readdirSync('projects', { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name)
 
 // the files every project carries, in one order, with one wording
 const FILES = [
