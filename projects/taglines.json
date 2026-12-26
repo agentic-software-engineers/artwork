@@ -32,6 +32,11 @@
     "repository": "o3s",
     "tagline": "Open the projects. Run the agents. Stay locked down."
   },
+  "schweissbursche": {
+    "repository": "schweissbursche",
+    "tagline": "Send the photo. Get the quote. Have it welded.",
+    "private": true
+  },
   "taperec": {
     "repository": "taperec",
     "tagline": "Describe the steps. Push the code. Get the video."
