@@ -32,6 +32,7 @@
 | <img src="projects/mosaic/logo/mark/color.svg" width="40" alt=""> | mosaic | [`projects/mosaic/`](projects/mosaic) |
 | <img src="projects/mosaic-laravel-php-kits/logo/mark/color.svg" width="40" alt=""> | mosaic-laravel-php-kits | [`projects/mosaic-laravel-php-kits/`](projects/mosaic-laravel-php-kits) |
 | <img src="projects/o3s/logo/mark/color.svg" width="40" alt=""> | o3s | [`projects/o3s/`](projects/o3s) |
+| <img src="projects/schweissbursche/logo/mark/color.svg" width="40" alt=""> | schweissbursche | [`projects/schweissbursche/`](projects/schweissbursche) |
 | <img src="projects/taperec/logo/mark/color.svg" width="40" alt=""> | taperec | [`projects/taperec/`](projects/taperec) |
 | <img src="projects/website/logo/mark/color.svg" width="40" alt=""> | website | [`projects/website/`](projects/website) |
 
