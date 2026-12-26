@@ -40,15 +40,15 @@
 | <img src="tide/mail.svg" width="16" alt="mail"> | `mail` | <img src="tide/memory.svg" width="16" alt="memory"> | `memory` | <img src="tide/menu.svg" width="16" alt="menu"> | `menu` |
 | <img src="tide/minus.svg" width="16" alt="minus"> | `minus` | <img src="tide/module.svg" width="16" alt="module"> | `module` | <img src="tide/monitor.svg" width="16" alt="monitor"> | `monitor` |
 | <img src="tide/moon.svg" width="16" alt="moon"> | `moon` | <img src="tide/network.svg" width="16" alt="network"> | `network` | <img src="tide/network-interface.svg" width="16" alt="network-interface"> | `network-interface` |
-| <img src="tide/package.svg" width="16" alt="package"> | `package` | <img src="tide/panel-left.svg" width="16" alt="panel-left"> | `panel-left` | <img src="tide/play.svg" width="16" alt="play"> | `play` |
-| <img src="tide/plug.svg" width="16" alt="plug"> | `plug` | <img src="tide/plus.svg" width="16" alt="plus"> | `plus` | <img src="tide/process.svg" width="16" alt="process"> | `process` |
-| <img src="tide/pull-request.svg" width="16" alt="pull-request"> | `pull-request` | <img src="tide/refresh.svg" width="16" alt="refresh"> | `refresh` | <img src="tide/router.svg" width="16" alt="router"> | `router` |
-| <img src="tide/search.svg" width="16" alt="search"> | `search` | <img src="tide/server.svg" width="16" alt="server"> | `server` | <img src="tide/settings.svg" width="16" alt="settings"> | `settings` |
-| <img src="tide/shield.svg" width="16" alt="shield"> | `shield` | <img src="tide/shield-check.svg" width="16" alt="shield-check"> | `shield-check` | <img src="tide/signpost.svg" width="16" alt="signpost"> | `signpost` |
-| <img src="tide/sun.svg" width="16" alt="sun"> | `sun` | <img src="tide/system.svg" width="16" alt="system"> | `system` | <img src="tide/tag.svg" width="16" alt="tag"> | `tag` |
-| <img src="tide/terminal.svg" width="16" alt="terminal"> | `terminal` | <img src="tide/trash.svg" width="16" alt="trash"> | `trash` | <img src="tide/upload.svg" width="16" alt="upload"> | `upload` |
-| <img src="tide/user.svg" width="16" alt="user"> | `user` | <img src="tide/variable.svg" width="16" alt="variable"> | `variable` | <img src="tide/vm-nested.svg" width="16" alt="vm-nested"> | `vm-nested` |
-| <img src="tide/warning.svg" width="16" alt="warning"> | `warning` | <img src="tide/wifi.svg" width="16" alt="wifi"> | `wifi` | <img src="tide/workflow.svg" width="16" alt="workflow"> | `workflow` |
-| <img src="tide/x.svg" width="16" alt="x"> | `x` |  |  |  |  |
+| <img src="tide/package.svg" width="16" alt="package"> | `package` | <img src="tide/panel-left.svg" width="16" alt="panel-left"> | `panel-left` | <img src="tide/phone.svg" width="16" alt="phone"> | `phone` |
+| <img src="tide/play.svg" width="16" alt="play"> | `play` | <img src="tide/plug.svg" width="16" alt="plug"> | `plug` | <img src="tide/plus.svg" width="16" alt="plus"> | `plus` |
+| <img src="tide/process.svg" width="16" alt="process"> | `process` | <img src="tide/pull-request.svg" width="16" alt="pull-request"> | `pull-request` | <img src="tide/refresh.svg" width="16" alt="refresh"> | `refresh` |
+| <img src="tide/router.svg" width="16" alt="router"> | `router` | <img src="tide/search.svg" width="16" alt="search"> | `search` | <img src="tide/server.svg" width="16" alt="server"> | `server` |
+| <img src="tide/settings.svg" width="16" alt="settings"> | `settings` | <img src="tide/shield.svg" width="16" alt="shield"> | `shield` | <img src="tide/shield-check.svg" width="16" alt="shield-check"> | `shield-check` |
+| <img src="tide/signpost.svg" width="16" alt="signpost"> | `signpost` | <img src="tide/sun.svg" width="16" alt="sun"> | `sun` | <img src="tide/system.svg" width="16" alt="system"> | `system` |
+| <img src="tide/tag.svg" width="16" alt="tag"> | `tag` | <img src="tide/terminal.svg" width="16" alt="terminal"> | `terminal` | <img src="tide/trash.svg" width="16" alt="trash"> | `trash` |
+| <img src="tide/upload.svg" width="16" alt="upload"> | `upload` | <img src="tide/user.svg" width="16" alt="user"> | `user` | <img src="tide/variable.svg" width="16" alt="variable"> | `variable` |
+| <img src="tide/vm-nested.svg" width="16" alt="vm-nested"> | `vm-nested` | <img src="tide/warning.svg" width="16" alt="warning"> | `warning` | <img src="tide/wifi.svg" width="16" alt="wifi"> | `wifi` |
+| <img src="tide/workflow.svg" width="16" alt="workflow"> | `workflow` | <img src="tide/x.svg" width="16" alt="x"> | `x` |  |  |
 
 <!-- icons:end -->
