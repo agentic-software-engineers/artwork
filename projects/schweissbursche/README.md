@@ -7,7 +7,7 @@
 | [`icons/favicon.ico`](icons/favicon.ico) | 16 + 32 px | Browser tab |
 | [`icons/icon-192.png`](icons/icon-192.png) | 192 px | Web app manifest |
 | [`icons/icon-512.png`](icons/icon-512.png) | 512 px | Web app manifest |
-| [`icons/apple-icon.png`](icons/apple-icon.png) | 180 px | iOS home screen, on Harbor Night |
+| [`icons/apple-icon.png`](icons/apple-icon.png) | 180 px | iOS home screen, on #FFB80A |
 
 ## Mark
 
