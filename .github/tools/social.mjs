@@ -111,8 +111,17 @@ const FILES = [
   ['icons/favicon.ico', '16 + 32 px', 'Browser tab'],
   ['icons/icon-192.png', '192 px', 'Web app manifest'],
   ['icons/icon-512.png', '512 px', 'Web app manifest'],
-  ['icons/apple-icon.png', '180 px', 'iOS home screen, on Harbor Night'],
+  ['icons/apple-icon.png', '180 px', 'iOS home screen, on {ground}'],
 ]
+// a colour by its brand name, Harbor Night for #0d0f0f, or else by its hex value
+const NAMES = Object.fromEntries(Object.entries(JSON.parse(readFileSync('brand/colors/tokens.json', 'utf8')))
+  .filter(([, token]) => typeof token.value === 'string')
+  .map(([name, token]) => [token.value.toLowerCase(), name.split('-').map((word) => word[0].toUpperCase() + word.slice(1)).join(' ')]))
+// the ground of a project's apple icon, the fill of the square it draws first
+const ground = (dir) => {
+  const fill = readFileSync(`projects/${dir}/icons/apple-icon.svg`, 'utf8').match(/<rect width="384" height="384" fill="(#[0-9A-Fa-f]{6})"/)?.[1] ?? ''
+  return NAMES[fill.toLowerCase()] ?? fill
+}
 // the social preview, which a project carries when it is a public repository
 const CARD = ['social-preview.png', '1280 × 640 px', 'GitHub social preview']
 const PUBLIC = new Set(CARDED.map((repo) => repo.dir))
@@ -122,7 +131,7 @@ const PUBLIC = new Set(CARDED.map((repo) => repo.dir))
 function readme(dir) {
   const has = (file) => existsSync(`projects/${dir}/${file}`)
   const card = PUBLIC.has(dir)
-  const files = (card ? [...FILES, CARD] : FILES).map(([file, size, use]) => (has(file) ? `| [\`${file}\`](${file}) | ${size} | ${use} |` : `| \`${file}\` | — | — |`))
+  const files = (card ? [...FILES, CARD] : FILES).map(([file, size, use]) => (has(file) ? `| [\`${file}\`](${file}) | ${size} | ${use.replace('{ground}', () => ground(dir))} |` : `| \`${file}\` | — | — |`))
   const cell = (file) => `        <td><a href="${file}"><img src="${file}" width="90"></a></td>`
   const mark = ['color', 'white', 'black'].flatMap((tone) => ['    <tr>', `        <th>${tone}</th>`, cell(`logo/mark/${tone}.png`), cell(`logo/mark/${tone}.svg`), '    </tr>'])
   const preview = has('social-preview.png')
@@ -143,6 +152,12 @@ function table(text) {
     .map((dir) => row(`projects/${dir}/logo/mark/color.svg`, title(dir), `projects/${dir}`))
   const lines = ['| Icon | Project | Folder |', '| --- | --- | --- |', row('brand/ase/logo/mark/color.svg', 'Agentic Software Engineers', 'brand'), ...rows]
   return text.replace(/<!-- projects:start -->[\s\S]*<!-- projects:end -->/, ['<!-- projects:start -->', '', ...lines, '', '<!-- projects:end -->'].join('\n'))
+}
+
+// Hold every project's marks and icons to the 384 square they share
+for (const path of PROJECTS.flatMap((dir) => ['color', 'white', 'black'].map((tone) => `projects/${dir}/logo/mark/${tone}.svg`).concat(['icon', 'apple-icon'].map((name) => `projects/${dir}/icons/${name}.svg`)))) {
+  // Name a drawing that sits on another canvas
+  if (existsSync(path) && !/<svg[^>]* viewBox="0 0 384 384"/.test(readFileSync(path, 'utf8'))) errors.push(`${path} draws on the 384 square, viewBox="0 0 384 384"`)
 }
 
 // Hold a project without a card to no social preview file
