@@ -117,10 +117,13 @@ const FILES = [
 const NAMES = Object.fromEntries(Object.entries(JSON.parse(readFileSync('brand/colors/tokens.json', 'utf8')))
   .filter(([, token]) => typeof token.value === 'string')
   .map(([name, token]) => [token.value.toLowerCase(), name.split('-').map((word) => word[0].toUpperCase() + word.slice(1)).join(' ')]))
-// the ground of a project's apple icon, the fill of the square it draws first
+// the ground of a project's apple icon, the fill of the 384 square it draws first
 const ground = (dir) => {
-  const fill = readFileSync(`projects/${dir}/icons/apple-icon.svg`, 'utf8').match(/<rect width="384" height="384" fill="(#[0-9A-Fa-f]{6})"/)?.[1] ?? ''
-  return NAMES[fill.toLowerCase()] ?? fill
+  const path = `projects/${dir}/icons/apple-icon.svg`
+  const fill = readFileSync(path, 'utf8').match(/<svg[^>]*>\s*<rect width="384" height="384" fill="(#[0-9A-Fa-f]{6})"\/>/)?.[1]
+  // Name the file whose ground is drawn another way
+  if (!fill) errors.push(`${path} draws its ground first, as <rect width="384" height="384" fill="#rrggbb"/>`)
+  return NAMES[fill?.toLowerCase()] ?? fill
 }
 // the social preview, which a project carries when it is a public repository
 const CARD = ['social-preview.png', '1280 × 640 px', 'GitHub social preview']
