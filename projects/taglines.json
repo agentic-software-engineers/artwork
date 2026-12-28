@@ -36,6 +36,11 @@
     "repository": "print-station",
     "tagline": "Open the page. Pick the file. Get the print."
   },
+  "shellflix": {
+    "repository": "shellflix",
+    "tagline": "Pick the show. Open the shell. Watch it.",
+    "private": true
+  },
   "taperec": {
     "repository": "taperec",
     "tagline": "Describe the steps. Push the code. Get the video."
