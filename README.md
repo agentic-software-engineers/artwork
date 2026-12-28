@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/agentic-software-engineers/artwork/blob/main/LICENSE"><img src="https://img.shields.io/github/license/agentic-software-engineers/artwork" alt="license"></a>
+  <img src="https://img.shields.io/github/license/agentic-software-engineers/artwork?logo=github&labelColor=24292e" alt="license">
 </p>
 
 <!-- projects:start -->
