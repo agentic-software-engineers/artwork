@@ -20,6 +20,11 @@
     "tagline": "Declare the platform. Push the code. Get the stack.",
     "private": true
   },
+  "moldable": {
+    "repository": "moldable",
+    "tagline": "Describe the part. Check the model. Get the print.",
+    "private": true
+  },
   "mosaic": {
     "repository": "mosaic",
     "tagline": "Write the issue. Run the agents. Get the pull request."
